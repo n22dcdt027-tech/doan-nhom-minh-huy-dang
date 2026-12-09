@@ -7,7 +7,6 @@ dist/
 .venv/
 venv/
 env/
-_internal/
 
 # Công cụ kiểm thử / phân tích
 .pytest_cache/
