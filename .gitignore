@@ -39,8 +39,3 @@ desktop.ini
 *.zip
 *.log
 *.tmp
-
-# ===== Công cụ của trợ lý AI / phụ thuộc Node =====
-.dsh*
-node_modules/
-bao-cao/node_modules/
