@@ -311,4 +311,4 @@ Bảng dưới liệt kê linh kiện trên bo mạch theo ký hiệu mạch đ�
 
 Hai module cảm biến lắp ngoài qua jumper nên không có trong BOM xuất từ Altium. Số lượng trở trong
 BOM ghi 1 kΩ cho cả bốn vị trí base và ba vị trí LED; bo thực tế hàn 360 Ω cho bốn vị trí base và
-10 kΩ cho ba vị trí LED. BOM cũng ghi relay loại 5 V trong phần mô tả, trong khi cuộn thực tế là 12 V.
+10 kΩ cho ba vị trí LED. BOM cũng ghi relay loại 5 V trong phần mô tả, trong khi cuộn thực tế là 12 V. Dù giá trị trở và loại relay khác với BOM, mạch đã lắp vẫn hoạt động bình thường.
