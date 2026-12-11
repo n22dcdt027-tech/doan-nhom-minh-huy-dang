@@ -1,0 +1,726 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD21\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">12/11/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">6:39:41 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc" class="file"><acronym title="D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc">D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">130</td></tr>
+</table>
+</td>
+</table><a name="IDYJB4B0SBDR1TZ5L5QKDB13XCFZTEMJ5D4F10SJNLUKQF1NW4ASC"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2LKT4ANLQ1MYLZ2CVAGRPA2UHHTKSZNDKDYU3RPF21PNQULRXYEO">Clearance Constraint (Gap=0.3mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDELI1E3T5MSQWMP0PGR2VFHWMNNLJ4UULPLBNT0IQVFQD223IBVAD">Clearance Constraint (Gap=0.2mm) (All),(InNet('GND'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTIVLIDWMYSIEMMTLGBLTP1B11IPDOSJM0UJCHBIMJZQ5XYMIJUWK">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBZJXHSRADHZLGOEPYCUHEF3WMILKBHQNZYXLKJIQMRVM5FMF0K">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUYVAV4ILUYFEEVWD555HPOFGMC02JBUYJPE0PE40AGGMBDFPKD">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDS4SUIBTXORLDG2Q0LAB3LIBHEIF01KZ2IIDCQEHWDTJHSFH15JTO">Width Constraint (Min=0.2mm) (Max=2mm) (Preferred=0.5mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFMKF2YYUZZ1MJDXWNT44XQLAOBSADU2KV01MKHNYENMWR32PKJO">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDLPOTIIKVNVUZJZUW5DCBOLSFMOLYC4JPAAS2YIJVB0L1ESYDOSK">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2C21G5Q105GHDRSXTDWVP4DRMV5I3VPISA41UMTRFUFTD3CYKPJ">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJODV1ZUUBDN5FET14YMO445T4LOD5AMFB2LOXFKLD4C5ER3HYOIF">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDEXJDS1NAUNUOBQ2CIWV43TL2D5HMKEJEFDDLIROVORSY4LR2KP">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">126</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDP5GCNFB3FLEJHDA2OWE2UHYFQLGU4DJQJOZYQBKQNZ2YXCPQG2QN">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSI3QSJH3PQYWP5JRVW5EY3QJXPNPSCAMDJKSNEEXXJWNMHLRFAKB">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDC4SLL3122ERPNVAQS3PXTET1PDU1LYQ2KUZEVMNZBUZZUDLKDWYP">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">130</td>
+</tr>
+</table><br><a name="IDEXJDS1NAUNUOBQ2CIWV43TL2D5HMKEJEFDDLIROVORSY4LR2KP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3961.494mil|Location2.X=3972.744mil|Location1.Y=4754.205mil|Location2.Y=4766.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3961.494mil|Location2.X=3972.744mil|Location1.Y=4754.205mil|Location2.Y=4766.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (101.981mm,121.666mm) on Top Overlay And Pad HD?-1(101.981mm,121.666mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4161.494mil|Location2.X=4172.744mil|Location1.Y=4754.205mil|Location2.Y=4766.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4161.494mil|Location2.X=4172.744mil|Location1.Y=4754.205mil|Location2.Y=4766.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (107.061mm,121.666mm) on Top Overlay And Pad HD?-2(107.061mm,121.666mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6395.077mil|Location2.X=6402.744mil|Location1.Y=4499.819mil|Location2.Y=4507.485mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6395.077mil|Location2.X=6402.744mil|Location1.Y=4499.819mil|Location2.Y=4507.485mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (160.974mm,111.481mm) on Top Overlay And Pad Q1-1(161.29mm,114.046mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6386.141mil|Location2.X=6393.807mil|Location1.Y=4266.226mil|Location2.Y=4273.892mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6386.141mil|Location2.X=6393.807mil|Location1.Y=4266.226mil|Location2.Y=4273.892mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (160.974mm,111.481mm) on Top Overlay And Pad Q1-3(161.29mm,108.966mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6395.077mil|Location2.X=6402.744mil|Location1.Y=3269.819mil|Location2.Y=3277.485mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6395.077mil|Location2.X=6402.744mil|Location1.Y=3269.819mil|Location2.Y=3277.485mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (160.974mm,80.239mm) on Top Overlay And Pad Q3-1(161.29mm,82.804mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6386.141mil|Location2.X=6393.807mil|Location1.Y=3036.226mil|Location2.Y=3043.892mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6386.141mil|Location2.X=6393.807mil|Location1.Y=3036.226mil|Location2.Y=3043.892mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (160.974mm,80.239mm) on Top Overlay And Pad Q3-3(161.29mm,77.724mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6395.077mil|Location2.X=6402.744mil|Location1.Y=3884.819mil|Location2.Y=3892.485mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6395.077mil|Location2.X=6402.744mil|Location1.Y=3884.819mil|Location2.Y=3892.485mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (160.974mm,95.86mm) on Top Overlay And Pad Q2-1(161.29mm,98.425mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6386.141mil|Location2.X=6393.807mil|Location1.Y=3651.226mil|Location2.Y=3658.892mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6386.141mil|Location2.X=6393.807mil|Location1.Y=3651.226mil|Location2.Y=3658.892mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (160.974mm,95.86mm) on Top Overlay And Pad Q2-3(161.29mm,93.345mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6415.077mil|Location2.X=6422.744mil|Location1.Y=2814.819mil|Location2.Y=2822.485mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6415.077mil|Location2.X=6422.744mil|Location1.Y=2814.819mil|Location2.Y=2822.485mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (161.482mm,68.682mm) on Top Overlay And Pad Q?-1(161.798mm,71.247mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6406.141mil|Location2.X=6413.807mil|Location1.Y=2581.226mil|Location2.Y=2588.892mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6406.141mil|Location2.X=6413.807mil|Location1.Y=2581.226mil|Location2.Y=2588.892mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (161.482mm,68.682mm) on Top Overlay And Pad Q?-3(161.798mm,66.167mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.667mil|Location2.X=6886.333mil|Location1.Y=4440.474mil|Location2.Y=4448.141mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.667mil|Location2.X=6886.333mil|Location1.Y=4440.474mil|Location2.Y=4448.141mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (175.641mm,111.633mm) on Top Overlay And Pad LED1-1(175.641mm,112.903mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.972mil|Location2.X=6886.639mil|Location1.Y=4341.659mil|Location2.Y=4349.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.972mil|Location2.X=6886.639mil|Location1.Y=4341.659mil|Location2.Y=4349.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (175.641mm,111.633mm) on Top Overlay And Pad LED1-2(175.641mm,110.363mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.667mil|Location2.X=6886.333mil|Location1.Y=3210.474mil|Location2.Y=3218.141mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.667mil|Location2.X=6886.333mil|Location1.Y=3210.474mil|Location2.Y=3218.141mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (175.641mm,80.391mm) on Top Overlay And Pad LED3-1(175.641mm,81.661mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.972mil|Location2.X=6886.639mil|Location1.Y=3111.659mil|Location2.Y=3119.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.972mil|Location2.X=6886.639mil|Location1.Y=3111.659mil|Location2.Y=3119.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (175.641mm,80.391mm) on Top Overlay And Pad LED3-2(175.641mm,79.121mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.667mil|Location2.X=6886.333mil|Location1.Y=3825.474mil|Location2.Y=3833.141mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.667mil|Location2.X=6886.333mil|Location1.Y=3825.474mil|Location2.Y=3833.141mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (175.641mm,96.012mm) on Top Overlay And Pad LED2-1(175.641mm,97.282mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.972mil|Location2.X=6886.639mil|Location1.Y=3726.659mil|Location2.Y=3734.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6878.972mil|Location2.X=6886.639mil|Location1.Y=3726.659mil|Location2.Y=3734.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (175.641mm,96.012mm) on Top Overlay And Pad LED2-2(175.641mm,94.742mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4532.944mil|Location2.X=4544.194mil|Location1.Y=4406.776mil|Location2.Y=4418.026mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4532.944mil|Location2.X=4544.194mil|Location1.Y=4406.776mil|Location2.Y=4418.026mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.023mm &lt; 0.254mm) Between Pad *1-1(113.267mm,112.075mm) on Multi-Layer And Track (115.341mm,70.079mm)(115.341mm,114.097mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.023mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4446.002mil|Location2.X=4453.669mil|Location1.Y=4488.167mil|Location2.Y=4495.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4446.002mil|Location2.X=4453.669mil|Location1.Y=4488.167mil|Location2.Y=4495.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad *1-1(113.267mm,112.075mm) on Multi-Layer And Track (93.345mm,114.097mm)(115.341mm,114.097mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3737.341mil|Location2.X=3745.007mil|Location1.Y=4488.167mil|Location2.Y=4495.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3737.341mil|Location2.X=3745.007mil|Location1.Y=4488.167mil|Location2.Y=4495.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad *1-2(95.267mm,112.075mm) on Multi-Layer And Track (93.345mm,114.097mm)(115.341mm,114.097mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3671.167mil|Location2.X=3678.833mil|Location1.Y=4389.716mil|Location2.Y=4397.382mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3671.167mil|Location2.X=3678.833mil|Location1.Y=4389.716mil|Location2.Y=4397.382mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad *1-2(95.267mm,112.075mm) on Multi-Layer And Track (93.345mm,70.079mm)(93.345mm,114.097mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3732.636mil|Location2.X=3740.303mil|Location1.Y=2755.167mil|Location2.Y=2762.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3732.636mil|Location2.X=3740.303mil|Location1.Y=2755.167mil|Location2.Y=2762.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad *1-3(95.267mm,72.075mm) on Multi-Layer And Track (93.345mm,70.079mm)(115.341mm,70.079mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3671.167mil|Location2.X=3678.833mil|Location1.Y=2814.913mil|Location2.Y=2822.579mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3671.167mil|Location2.X=3678.833mil|Location1.Y=2814.913mil|Location2.Y=2822.579mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad *1-3(95.267mm,72.075mm) on Multi-Layer And Track (93.345mm,70.079mm)(93.345mm,114.097mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4532.944mil|Location2.X=4544.194mil|Location1.Y=2831.973mil|Location2.Y=2843.223mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4532.944mil|Location2.X=4544.194mil|Location1.Y=2831.973mil|Location2.Y=2843.223mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.023mm &lt; 0.254mm) Between Pad *1-4(113.267mm,72.075mm) on Multi-Layer And Track (115.341mm,70.079mm)(115.341mm,114.097mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.023mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4441.298mil|Location2.X=4448.964mil|Location1.Y=2755.167mil|Location2.Y=2762.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4441.298mil|Location2.X=4448.964mil|Location1.Y=2755.167mil|Location2.Y=2762.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad *1-4(113.267mm,72.075mm) on Multi-Layer And Track (93.345mm,70.079mm)(115.341mm,70.079mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=4300.134mil|Location2.Y=4311.384mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=4300.134mil|Location2.Y=4311.384mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D1-1(167.386mm,108.331mm) on Multi-Layer And Track (167.386mm,109.474mm)(167.386mm,110.236mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=4518.625mil|Location2.Y=4529.875mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=4518.625mil|Location2.Y=4529.875mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D1-2(167.386mm,115.951mm) on Multi-Layer And Track (167.386mm,114.046mm)(167.386mm,114.808mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3672.634mil|Location2.Y=3683.884mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3672.634mil|Location2.Y=3683.884mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D2-1(167.386mm,92.392mm) on Multi-Layer And Track (167.386mm,93.535mm)(167.386mm,94.297mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3891.125mil|Location2.Y=3902.375mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3891.125mil|Location2.Y=3902.375mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D2-2(167.386mm,100.013mm) on Multi-Layer And Track (167.386mm,98.108mm)(167.386mm,98.87mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6590.955mil|Location2.X=6602.205mil|Location1.Y=2960.558mil|Location2.Y=2971.808mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6590.955mil|Location2.X=6602.205mil|Location1.Y=2960.558mil|Location2.Y=2971.808mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.219mm &lt; 0.254mm) Between Pad D3-1(167.386mm,76.454mm) on Multi-Layer And Text "SP?" (166.065mm,73.584mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.219mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3045.134mil|Location2.Y=3056.384mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3045.134mil|Location2.Y=3056.384mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D3-1(167.386mm,76.454mm) on Multi-Layer And Track (167.386mm,77.597mm)(167.386mm,78.359mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3263.625mil|Location2.Y=3274.875mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6584.375mil|Location2.X=6595.625mil|Location1.Y=3263.625mil|Location2.Y=3274.875mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D3-2(167.386mm,84.074mm) on Multi-Layer And Track (167.386mm,82.169mm)(167.386mm,82.931mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6892.417mil|Location2.X=6900.083mil|Location1.Y=4411.167mil|Location2.Y=4418.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6892.417mil|Location2.X=6900.083mil|Location1.Y=4411.167mil|Location2.Y=4418.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED1-1(175.641mm,112.903mm) on Multi-Layer And Track (174.371mm,112.141mm)(176.911mm,112.141mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6896.056mil|Location2.X=6903.723mil|Location1.Y=4371.167mil|Location2.Y=4378.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6896.056mil|Location2.X=6903.723mil|Location1.Y=4371.167mil|Location2.Y=4378.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED1-2(175.641mm,110.363mm) on Multi-Layer And Track (174.371mm,111.125mm)(175.641mm,111.125mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6907.666mil|Location2.X=6915.332mil|Location1.Y=4373.967mil|Location2.Y=4381.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6907.666mil|Location2.X=6915.332mil|Location1.Y=4373.967mil|Location2.Y=4381.634mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED1-2(175.641mm,110.363mm) on Multi-Layer And Track (174.371mm,112.141mm)(175.641mm,111.125mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=4371.167mil|Location2.Y=4378.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=4371.167mil|Location2.Y=4378.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED1-2(175.641mm,110.363mm) on Multi-Layer And Track (175.641mm,111.125mm)(176.911mm,111.125mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=4371.167mil|Location2.Y=4378.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=4371.167mil|Location2.Y=4378.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED1-2(175.641mm,110.363mm) on Multi-Layer And Track (175.641mm,111.125mm)(176.911mm,112.141mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6892.417mil|Location2.X=6900.083mil|Location1.Y=3796.167mil|Location2.Y=3803.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6892.417mil|Location2.X=6900.083mil|Location1.Y=3796.167mil|Location2.Y=3803.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED2-1(175.641mm,97.282mm) on Multi-Layer And Track (174.371mm,96.52mm)(176.911mm,96.52mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6896.056mil|Location2.X=6903.723mil|Location1.Y=3756.167mil|Location2.Y=3763.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6896.056mil|Location2.X=6903.723mil|Location1.Y=3756.167mil|Location2.Y=3763.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED2-2(175.641mm,94.742mm) on Multi-Layer And Track (174.371mm,95.504mm)(175.641mm,95.504mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6907.666mil|Location2.X=6915.332mil|Location1.Y=3758.967mil|Location2.Y=3766.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6907.666mil|Location2.X=6915.332mil|Location1.Y=3758.967mil|Location2.Y=3766.634mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED2-2(175.641mm,94.742mm) on Multi-Layer And Track (174.371mm,96.52mm)(175.641mm,95.504mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3756.167mil|Location2.Y=3763.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3756.167mil|Location2.Y=3763.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED2-2(175.641mm,94.742mm) on Multi-Layer And Track (175.641mm,95.504mm)(176.911mm,95.504mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3756.167mil|Location2.Y=3763.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3756.167mil|Location2.Y=3763.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED2-2(175.641mm,94.742mm) on Multi-Layer And Track (175.641mm,95.504mm)(176.911mm,96.52mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6892.417mil|Location2.X=6900.083mil|Location1.Y=3181.167mil|Location2.Y=3188.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6892.417mil|Location2.X=6900.083mil|Location1.Y=3181.167mil|Location2.Y=3188.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED3-1(175.641mm,81.661mm) on Multi-Layer And Track (174.371mm,80.899mm)(176.911mm,80.899mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6896.056mil|Location2.X=6903.723mil|Location1.Y=3141.167mil|Location2.Y=3148.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6896.056mil|Location2.X=6903.723mil|Location1.Y=3141.167mil|Location2.Y=3148.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED3-2(175.641mm,79.121mm) on Multi-Layer And Track (174.371mm,79.883mm)(175.641mm,79.883mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6907.666mil|Location2.X=6915.332mil|Location1.Y=3143.967mil|Location2.Y=3151.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6907.666mil|Location2.X=6915.332mil|Location1.Y=3143.967mil|Location2.Y=3151.634mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED3-2(175.641mm,79.121mm) on Multi-Layer And Track (174.371mm,80.899mm)(175.641mm,79.883mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3141.167mil|Location2.Y=3148.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3141.167mil|Location2.Y=3148.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED3-2(175.641mm,79.121mm) on Multi-Layer And Track (175.641mm,79.883mm)(176.911mm,79.883mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3141.167mil|Location2.Y=3148.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6911.167mil|Location2.X=6918.833mil|Location1.Y=3141.167mil|Location2.Y=3148.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad LED3-2(175.641mm,79.121mm) on Multi-Layer And Track (175.641mm,79.883mm)(176.911mm,80.899mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6315.321mil|Location2.X=6322.988mil|Location1.Y=2809.076mil|Location2.Y=2816.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6315.321mil|Location2.X=6322.988mil|Location1.Y=2809.076mil|Location2.Y=2816.742mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q?-1(161.798mm,71.247mm) on Multi-Layer And Track (160.147mm,71.196mm)(160.776mm,71.637mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6316.279mil|Location2.X=6323.946mil|Location1.Y=2588.61mil|Location2.Y=2596.277mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6316.279mil|Location2.X=6323.946mil|Location1.Y=2588.61mil|Location2.Y=2596.277mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q?-3(161.798mm,66.167mm) on Multi-Layer And Track (160.147mm,66.04mm)(160.807mm,65.71mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6295.321mil|Location2.X=6302.988mil|Location1.Y=4494.076mil|Location2.Y=4501.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6295.321mil|Location2.X=6302.988mil|Location1.Y=4494.076mil|Location2.Y=4501.742mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q1-1(161.29mm,114.046mm) on Multi-Layer And Track (159.639mm,113.995mm)(160.268mm,114.436mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6296.279mil|Location2.X=6303.946mil|Location1.Y=4273.61mil|Location2.Y=4281.277mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6296.279mil|Location2.X=6303.946mil|Location1.Y=4273.61mil|Location2.Y=4281.277mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q1-3(161.29mm,108.966mm) on Multi-Layer And Track (159.639mm,108.839mm)(160.299mm,108.509mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6295.321mil|Location2.X=6302.988mil|Location1.Y=3879.076mil|Location2.Y=3886.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6295.321mil|Location2.X=6302.988mil|Location1.Y=3879.076mil|Location2.Y=3886.742mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q2-1(161.29mm,98.425mm) on Multi-Layer And Track (159.639mm,98.374mm)(160.268mm,98.815mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6296.279mil|Location2.X=6303.946mil|Location1.Y=3658.61mil|Location2.Y=3666.277mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6296.279mil|Location2.X=6303.946mil|Location1.Y=3658.61mil|Location2.Y=3666.277mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q2-3(161.29mm,93.345mm) on Multi-Layer And Track (159.639mm,93.218mm)(160.299mm,92.888mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6295.321mil|Location2.X=6302.988mil|Location1.Y=3264.076mil|Location2.Y=3271.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6295.321mil|Location2.X=6302.988mil|Location1.Y=3264.076mil|Location2.Y=3271.742mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q3-1(161.29mm,82.804mm) on Multi-Layer And Track (159.639mm,82.753mm)(160.268mm,83.194mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6296.279mil|Location2.X=6303.946mil|Location1.Y=3043.61mil|Location2.Y=3051.277mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6296.279mil|Location2.X=6303.946mil|Location1.Y=3043.61mil|Location2.Y=3051.277mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q3-3(161.29mm,77.724mm) on Multi-Layer And Track (159.639mm,77.597mm)(160.299mm,77.267mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5854.167mil|Location2.X=5861.833mil|Location1.Y=2758.502mil|Location2.Y=2766.169mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5854.167mil|Location2.X=5861.833mil|Location1.Y=2758.502mil|Location2.Y=2766.169mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-1(149.86mm,70.358mm) on Multi-Layer And Text "R?" (148.793mm,69.24mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.351mil|Location2.X=5921.018mil|Location1.Y=2765.167mil|Location2.Y=2772.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.351mil|Location2.X=5921.018mil|Location1.Y=2765.167mil|Location2.Y=2772.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-1(149.86mm,70.358mm) on Multi-Layer And Track (149.657mm,70.333mm)(150.698mm,70.333mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=2736.101mil|Location2.Y=2743.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=2736.101mil|Location2.Y=2743.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-1(149.86mm,70.358mm) on Multi-Layer And Track (150.698mm,69.158mm)(150.698mm,71.558mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6158.167mil|Location2.X=6165.833mil|Location1.Y=2619.17mil|Location2.Y=2626.836mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6158.167mil|Location2.X=6165.833mil|Location1.Y=2619.17mil|Location2.Y=2626.836mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-1(157.353mm,67.183mm) on Multi-Layer And Track (156.515mm,65.983mm)(156.515mm,68.383mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6158.167mil|Location2.X=6165.833mil|Location1.Y=2642.167mil|Location2.Y=2649.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6158.167mil|Location2.X=6165.833mil|Location1.Y=2642.167mil|Location2.Y=2649.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-1(157.353mm,67.183mm) on Multi-Layer And Track (156.515mm,67.208mm)(157.556mm,67.208mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5908.603mil|Location2.X=5916.27mil|Location1.Y=2642.167mil|Location2.Y=2649.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5908.603mil|Location2.X=5916.27mil|Location1.Y=2642.167mil|Location2.Y=2649.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-2(149.733mm,67.183mm) on Multi-Layer And Track (149.581mm,67.208mm)(150.546mm,67.208mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5923.167mil|Location2.X=5930.833mil|Location1.Y=2611.101mil|Location2.Y=2618.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5923.167mil|Location2.X=5930.833mil|Location1.Y=2611.101mil|Location2.Y=2618.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-2(149.733mm,67.183mm) on Multi-Layer And Track (150.546mm,65.983mm)(150.546mm,68.383mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=2742.013mil|Location2.Y=2749.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=2742.013mil|Location2.Y=2749.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-2(157.48mm,70.358mm) on Multi-Layer And Track (156.667mm,69.158mm)(156.667mm,71.558mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=2765.167mil|Location2.Y=2772.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=2765.167mil|Location2.Y=2772.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R?-2(157.48mm,70.358mm) on Multi-Layer And Track (156.667mm,70.333mm)(157.632mm,70.333mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=4284.167mil|Location2.Y=4291.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=4284.167mil|Location2.Y=4291.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R1-1(171.577mm,108.077mm) on Multi-Layer And Track (170.377mm,108.915mm)(172.777mm,108.915mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=4268.603mil|Location2.Y=4276.27mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=4268.603mil|Location2.Y=4276.27mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R1-1(171.577mm,108.077mm) on Multi-Layer And Track (171.602mm,107.874mm)(171.602mm,108.915mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=4519.167mil|Location2.Y=4526.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=4519.167mil|Location2.Y=4526.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R1-2(171.577mm,115.697mm) on Multi-Layer And Track (170.377mm,114.884mm)(172.777mm,114.884mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=4519.167mil|Location2.Y=4526.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=4519.167mil|Location2.Y=4526.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R1-2(171.577mm,115.697mm) on Multi-Layer And Track (171.602mm,114.884mm)(171.602mm,115.849mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=4294.17mil|Location2.Y=4301.836mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=4294.17mil|Location2.Y=4301.836mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R2-1(157.48mm,109.728mm) on Multi-Layer And Track (156.642mm,108.528mm)(156.642mm,110.928mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=4317.167mil|Location2.Y=4324.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=4317.167mil|Location2.Y=4324.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R2-1(157.48mm,109.728mm) on Multi-Layer And Track (156.642mm,109.753mm)(157.683mm,109.753mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.603mil|Location2.X=5921.27mil|Location1.Y=4317.167mil|Location2.Y=4324.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.603mil|Location2.X=5921.27mil|Location1.Y=4317.167mil|Location2.Y=4324.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R2-2(149.86mm,109.728mm) on Multi-Layer And Track (149.708mm,109.753mm)(150.673mm,109.753mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5928.167mil|Location2.X=5935.833mil|Location1.Y=4286.101mil|Location2.Y=4293.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5928.167mil|Location2.X=5935.833mil|Location1.Y=4286.101mil|Location2.Y=4293.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R2-2(149.86mm,109.728mm) on Multi-Layer And Track (150.673mm,108.528mm)(150.673mm,110.928mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.351mil|Location2.X=5921.018mil|Location1.Y=4440.167mil|Location2.Y=4447.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.351mil|Location2.X=5921.018mil|Location1.Y=4440.167mil|Location2.Y=4447.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-1(149.86mm,112.903mm) on Multi-Layer And Track (149.657mm,112.878mm)(150.698mm,112.878mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=4411.101mil|Location2.Y=4418.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=4411.101mil|Location2.Y=4418.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-1(149.86mm,112.903mm) on Multi-Layer And Track (150.698mm,111.703mm)(150.698mm,114.103mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=4417.013mil|Location2.Y=4424.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=4417.013mil|Location2.Y=4424.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-2(157.48mm,112.903mm) on Multi-Layer And Track (156.667mm,111.703mm)(156.667mm,114.103mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=4440.167mil|Location2.Y=4447.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=4440.167mil|Location2.Y=4447.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-2(157.48mm,112.903mm) on Multi-Layer And Track (156.667mm,112.878mm)(157.632mm,112.878mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3666.667mil|Location2.Y=3674.333mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3666.667mil|Location2.Y=3674.333mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-1(171.577mm,92.392mm) on Multi-Layer And Track (170.377mm,93.231mm)(172.777mm,93.231mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3651.103mil|Location2.Y=3658.77mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3651.103mil|Location2.Y=3658.77mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-1(171.577mm,92.392mm) on Multi-Layer And Track (171.602mm,92.189mm)(171.602mm,93.231mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3901.667mil|Location2.Y=3909.333mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3901.667mil|Location2.Y=3909.333mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-2(171.577mm,100.013mm) on Multi-Layer And Track (170.377mm,99.2mm)(172.777mm,99.2mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3901.667mil|Location2.Y=3909.333mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3901.667mil|Location2.Y=3909.333mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-2(171.577mm,100.013mm) on Multi-Layer And Track (171.602mm,99.2mm)(171.602mm,100.165mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3844.17mil|Location2.Y=3851.836mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3844.17mil|Location2.Y=3851.836mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R5-1(157.48mm,98.298mm) on Multi-Layer And Track (156.642mm,97.098mm)(156.642mm,99.498mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3867.167mil|Location2.Y=3874.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3867.167mil|Location2.Y=3874.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R5-1(157.48mm,98.298mm) on Multi-Layer And Track (156.642mm,98.323mm)(157.683mm,98.323mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.603mil|Location2.X=5921.27mil|Location1.Y=3867.167mil|Location2.Y=3874.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.603mil|Location2.X=5921.27mil|Location1.Y=3867.167mil|Location2.Y=3874.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R5-2(149.86mm,98.298mm) on Multi-Layer And Track (149.708mm,98.323mm)(150.673mm,98.323mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5928.167mil|Location2.X=5935.833mil|Location1.Y=3836.101mil|Location2.Y=3843.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5928.167mil|Location2.X=5935.833mil|Location1.Y=3836.101mil|Location2.Y=3843.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R5-2(149.86mm,98.298mm) on Multi-Layer And Track (150.673mm,97.098mm)(150.673mm,99.498mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.351mil|Location2.X=5921.018mil|Location1.Y=3740.167mil|Location2.Y=3747.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.351mil|Location2.X=5921.018mil|Location1.Y=3740.167mil|Location2.Y=3747.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R6-1(149.86mm,95.123mm) on Multi-Layer And Track (149.657mm,95.098mm)(150.698mm,95.098mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=3711.101mil|Location2.Y=3718.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=3711.101mil|Location2.Y=3718.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R6-1(149.86mm,95.123mm) on Multi-Layer And Track (150.698mm,93.923mm)(150.698mm,96.323mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=3717.013mil|Location2.Y=3724.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=3717.013mil|Location2.Y=3724.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R6-2(157.48mm,95.123mm) on Multi-Layer And Track (156.667mm,93.923mm)(156.667mm,96.323mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=3740.167mil|Location2.Y=3747.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6164.167mil|Location2.X=6171.833mil|Location1.Y=3740.167mil|Location2.Y=3747.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R6-2(157.48mm,95.123mm) on Multi-Layer And Track (156.667mm,95.098mm)(157.632mm,95.098mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3049.167mil|Location2.Y=3056.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3049.167mil|Location2.Y=3056.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-1(171.577mm,76.708mm) on Multi-Layer And Track (170.377mm,77.546mm)(172.777mm,77.546mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3033.603mil|Location2.Y=3041.27mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3033.603mil|Location2.Y=3041.27mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-1(171.577mm,76.708mm) on Multi-Layer And Track (171.602mm,76.505mm)(171.602mm,77.546mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3284.167mil|Location2.Y=3291.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6721.101mil|Location2.X=6728.767mil|Location1.Y=3284.167mil|Location2.Y=3291.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-2(171.577mm,84.328mm) on Multi-Layer And Track (170.377mm,83.515mm)(172.777mm,83.515mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3284.167mil|Location2.Y=3291.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6752.167mil|Location2.X=6759.833mil|Location1.Y=3284.167mil|Location2.Y=3291.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-2(171.577mm,84.328mm) on Multi-Layer And Track (171.602mm,83.515mm)(171.602mm,84.48mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3199.17mil|Location2.Y=3206.836mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3199.17mil|Location2.Y=3206.836mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R8-1(157.48mm,81.915mm) on Multi-Layer And Track (156.642mm,80.715mm)(156.642mm,83.115mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3222.167mil|Location2.Y=3229.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6163.167mil|Location2.X=6170.833mil|Location1.Y=3222.167mil|Location2.Y=3229.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R8-1(157.48mm,81.915mm) on Multi-Layer And Track (156.642mm,81.94mm)(157.683mm,81.94mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.603mil|Location2.X=5921.27mil|Location1.Y=3222.167mil|Location2.Y=3229.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5913.603mil|Location2.X=5921.27mil|Location1.Y=3222.167mil|Location2.Y=3229.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R8-2(149.86mm,81.915mm) on Multi-Layer And Track (149.708mm,81.94mm)(150.673mm,81.94mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5928.167mil|Location2.X=5935.833mil|Location1.Y=3191.101mil|Location2.Y=3198.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5928.167mil|Location2.X=5935.833mil|Location1.Y=3191.101mil|Location2.Y=3198.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R8-2(149.86mm,81.915mm) on Multi-Layer And Track (150.673mm,80.715mm)(150.673mm,83.115mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5908.351mil|Location2.X=5916.018mil|Location1.Y=3080.167mil|Location2.Y=3087.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5908.351mil|Location2.X=5916.018mil|Location1.Y=3080.167mil|Location2.Y=3087.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R9-1(149.733mm,78.359mm) on Multi-Layer And Track (149.53mm,78.334mm)(150.571mm,78.334mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5924.167mil|Location2.X=5931.833mil|Location1.Y=3051.101mil|Location2.Y=3058.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5924.167mil|Location2.X=5931.833mil|Location1.Y=3051.101mil|Location2.Y=3058.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R9-1(149.733mm,78.359mm) on Multi-Layer And Track (150.571mm,77.159mm)(150.571mm,79.559mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6159.167mil|Location2.X=6166.833mil|Location1.Y=3057.013mil|Location2.Y=3064.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6159.167mil|Location2.X=6166.833mil|Location1.Y=3057.013mil|Location2.Y=3064.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R9-2(157.353mm,78.359mm) on Multi-Layer And Track (156.54mm,77.159mm)(156.54mm,79.559mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6159.167mil|Location2.X=6166.833mil|Location1.Y=3080.167mil|Location2.Y=3087.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6159.167mil|Location2.X=6166.833mil|Location1.Y=3080.167mil|Location2.Y=3087.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R9-2(157.353mm,78.359mm) on Multi-Layer And Track (156.54mm,78.334mm)(157.505mm,78.334mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7031.111mil|Location2.X=7042.361mil|Location1.Y=4424.375mil|Location2.Y=4435.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7031.111mil|Location2.X=7042.361mil|Location1.Y=4424.375mil|Location2.Y=4435.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL1-1(180.34mm,112.522mm) on Multi-Layer And Track (178.562mm,104.648mm)(178.562mm,120.396mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7158.129mil|Location2.X=7169.379mil|Location1.Y=4423.594mil|Location2.Y=4434.844mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7158.129mil|Location2.X=7169.379mil|Location1.Y=4423.594mil|Location2.Y=4434.844mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad RL1-1(180.34mm,112.522mm) on Multi-Layer And Track (182.143mm,112.497mm)(188.062mm,112.497mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=4727.639mil|Location2.Y=4738.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=4727.639mil|Location2.Y=4738.889mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL1-2(195.072mm,118.618mm) on Multi-Layer And Track (178.562mm,120.396mm)(198.374mm,120.396mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7673.518mil|Location2.X=7684.768mil|Location1.Y=4603.123mil|Location2.Y=4614.373mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7673.518mil|Location2.X=7684.768mil|Location1.Y=4603.123mil|Location2.Y=4614.373mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.064mm &lt; 0.254mm) Between Pad RL1-2(195.072mm,118.618mm) on Multi-Layer And Track (195.047mm,115.011mm)(195.047mm,116.942mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.064mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=4121.111mil|Location2.Y=4132.361mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=4121.111mil|Location2.Y=4132.361mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL1-3(195.072mm,106.426mm) on Multi-Layer And Track (178.562mm,104.648mm)(198.374mm,104.648mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7675.167mil|Location2.X=7682.833mil|Location1.Y=4248.167mil|Location2.Y=4255.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7675.167mil|Location2.X=7682.833mil|Location1.Y=4248.167mil|Location2.Y=4255.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad RL1-3(195.072mm,106.426mm) on Multi-Layer And Track (195.047mm,108.001mm)(195.047mm,109.677mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=4121.111mil|Location2.Y=4132.361mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=4121.111mil|Location2.Y=4132.361mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL1-4(182.88mm,106.426mm) on Multi-Layer And Track (178.562mm,104.648mm)(198.374mm,104.648mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7219.292mil|Location2.X=7232.584mil|Location1.Y=4243.931mil|Location2.Y=4255.181mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7219.292mil|Location2.X=7232.584mil|Location1.Y=4243.931mil|Location2.Y=4255.181mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad RL1-4(182.88mm,106.426mm) on Multi-Layer And Track (183.591mm,108.128mm)(183.591mm,110.998mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.232mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=4727.639mil|Location2.Y=4738.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=4727.639mil|Location2.Y=4738.889mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL1-5(182.88mm,118.618mm) on Multi-Layer And Track (178.562mm,120.396mm)(198.374mm,120.396mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7031.111mil|Location2.X=7042.361mil|Location1.Y=3771.875mil|Location2.Y=3783.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7031.111mil|Location2.X=7042.361mil|Location1.Y=3771.875mil|Location2.Y=3783.125mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL2-1(180.34mm,95.948mm) on Multi-Layer And Track (178.562mm,88.075mm)(178.562mm,103.823mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7158.129mil|Location2.X=7169.379mil|Location1.Y=3771.094mil|Location2.Y=3782.344mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7158.129mil|Location2.X=7169.379mil|Location1.Y=3771.094mil|Location2.Y=3782.344mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad RL2-1(180.34mm,95.948mm) on Multi-Layer And Track (182.143mm,95.923mm)(188.062mm,95.923mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=4075.139mil|Location2.Y=4086.389mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=4075.139mil|Location2.Y=4086.389mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL2-2(195.072mm,102.044mm) on Multi-Layer And Track (178.562mm,103.823mm)(198.374mm,103.823mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7673.518mil|Location2.X=7684.768mil|Location1.Y=3950.623mil|Location2.Y=3961.873mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7673.518mil|Location2.X=7684.768mil|Location1.Y=3950.623mil|Location2.Y=3961.873mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.064mm &lt; 0.254mm) Between Pad RL2-2(195.072mm,102.044mm) on Multi-Layer And Track (195.047mm,98.438mm)(195.047mm,100.368mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.064mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=3468.611mil|Location2.Y=3479.861mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=3468.611mil|Location2.Y=3479.861mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL2-3(195.072mm,89.853mm) on Multi-Layer And Track (178.562mm,88.075mm)(198.374mm,88.075mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7675.167mil|Location2.X=7682.833mil|Location1.Y=3595.667mil|Location2.Y=3603.333mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7675.167mil|Location2.X=7682.833mil|Location1.Y=3595.667mil|Location2.Y=3603.333mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad RL2-3(195.072mm,89.853mm) on Multi-Layer And Track (195.047mm,91.427mm)(195.047mm,93.104mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=3468.611mil|Location2.Y=3479.861mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=3468.611mil|Location2.Y=3479.861mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL2-4(182.88mm,89.853mm) on Multi-Layer And Track (178.562mm,88.075mm)(198.374mm,88.075mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7219.292mil|Location2.X=7232.584mil|Location1.Y=3591.431mil|Location2.Y=3602.681mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7219.292mil|Location2.X=7232.584mil|Location1.Y=3591.431mil|Location2.Y=3602.681mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad RL2-4(182.88mm,89.853mm) on Multi-Layer And Track (183.591mm,91.554mm)(183.591mm,94.424mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.232mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=4075.139mil|Location2.Y=4086.389mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=4075.139mil|Location2.Y=4086.389mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL2-5(182.88mm,102.044mm) on Multi-Layer And Track (178.562mm,103.823mm)(198.374mm,103.823mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7031.111mil|Location2.X=7042.361mil|Location1.Y=3119.375mil|Location2.Y=3130.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7031.111mil|Location2.X=7042.361mil|Location1.Y=3119.375mil|Location2.Y=3130.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL3-1(180.34mm,79.375mm) on Multi-Layer And Track (178.562mm,71.501mm)(178.562mm,87.249mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7158.129mil|Location2.X=7169.379mil|Location1.Y=3118.594mil|Location2.Y=3129.844mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7158.129mil|Location2.X=7169.379mil|Location1.Y=3118.594mil|Location2.Y=3129.844mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad RL3-1(180.34mm,79.375mm) on Multi-Layer And Track (182.143mm,79.35mm)(188.062mm,79.35mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=3422.639mil|Location2.Y=3433.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=3422.639mil|Location2.Y=3433.889mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL3-2(195.072mm,85.471mm) on Multi-Layer And Track (178.562mm,87.249mm)(198.374mm,87.249mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7673.518mil|Location2.X=7684.768mil|Location1.Y=3298.123mil|Location2.Y=3309.373mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7673.518mil|Location2.X=7684.768mil|Location1.Y=3298.123mil|Location2.Y=3309.373mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.064mm &lt; 0.254mm) Between Pad RL3-2(195.072mm,85.471mm) on Multi-Layer And Track (195.047mm,81.864mm)(195.047mm,83.795mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.064mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=2816.111mil|Location2.Y=2827.361mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7674.375mil|Location2.X=7685.625mil|Location1.Y=2816.111mil|Location2.Y=2827.361mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL3-3(195.072mm,73.279mm) on Multi-Layer And Track (178.562mm,71.501mm)(198.374mm,71.501mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7675.167mil|Location2.X=7682.833mil|Location1.Y=2943.167mil|Location2.Y=2950.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7675.167mil|Location2.X=7682.833mil|Location1.Y=2943.167mil|Location2.Y=2950.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad RL3-3(195.072mm,73.279mm) on Multi-Layer And Track (195.047mm,74.854mm)(195.047mm,76.53mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=2816.111mil|Location2.Y=2827.361mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=2816.111mil|Location2.Y=2827.361mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL3-4(182.88mm,73.279mm) on Multi-Layer And Track (178.562mm,71.501mm)(198.374mm,71.501mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7219.292mil|Location2.X=7232.584mil|Location1.Y=2938.931mil|Location2.Y=2950.181mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7219.292mil|Location2.X=7232.584mil|Location1.Y=2938.931mil|Location2.Y=2950.181mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad RL3-4(182.88mm,73.279mm) on Multi-Layer And Track (183.591mm,74.981mm)(183.591mm,77.851mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.232mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=3422.639mil|Location2.Y=3433.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7194.375mil|Location2.X=7205.625mil|Location1.Y=3422.639mil|Location2.Y=3433.889mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.164mm &lt; 0.254mm) Between Pad RL3-5(182.88mm,85.471mm) on Multi-Layer And Track (178.562mm,87.249mm)(198.374mm,87.249mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.164mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDP5GCNFB3FLEJHDA2OWE2UHYFQLGU4DJQJOZYQBKQNZ2YXCPQG2QN"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5789.743mil|Location2.X=5800.993mil|Location1.Y=4729.854mil|Location2.Y=4741.104mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5789.743mil|Location2.X=5800.993mil|Location1.Y=4729.854mil|Location2.Y=4741.104mil|Absolute=True">Silk To Silk Clearance Constraint: (0.198mm &lt; 0.254mm) Between Arc (150.515mm,120.269mm) on Top Overlay And Text "+" (146.04mm,119.532mm) on Top Overlay Silk Text to Silk Clearance [0.198mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5894.154mil|Location2.X=5901.82mil|Location1.Y=2765.167mil|Location2.Y=2772.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5894.154mil|Location2.X=5901.82mil|Location1.Y=2765.167mil|Location2.Y=2772.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "R?" (148.793mm,69.24mm) on Top Overlay And Track (149.657mm,70.333mm)(150.698mm,70.333mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=2782.147mil|Location2.Y=2789.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.167mil|Location2.X=5936.833mil|Location1.Y=2782.147mil|Location2.Y=2789.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "R?" (148.793mm,69.24mm) on Top Overlay And Track (150.698mm,69.158mm)(150.698mm,71.558mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5934.141mil|Location2.X=5941.807mil|Location1.Y=2718.928mil|Location2.Y=2726.595mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\doan-nhom-minh-huy-dang\ESP32_devkit_SHT31_3Relay\ESP32_devkit_SHT31_3Relay.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5934.141mil|Location2.X=5941.807mil|Location1.Y=2718.928mil|Location2.Y=2726.595mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "R?" (148.793mm,69.24mm) on Top Overlay And Track (150.698mm,69.158mm)(156.667mm,69.158mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

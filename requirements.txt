@@ -1,0 +1,17 @@
+PyQt6>=6.6.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+XlsxWriter>=3.1.0
+cryptography>=42.0.0
+uniface[cpu]>=4.0.0
+ultralytics>=8.3.0
+requests>=2.31.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+Jinja2>=3.1.0
+itsdangerous>=2.2.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+zeroconf>=0.132.0
+pytest>=8.0.0

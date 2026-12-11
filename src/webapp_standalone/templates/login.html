@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập - Hệ Thống Điểm Danh Sinh Viên</title>
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_v }}">
+</head>
+<body class="login-body">
+  <main class="login-wrapper">
+    <section class="login-card">
+      <div class="login-header">
+        <div class="brand-badge">HỆ THỐNG ĐIỂM DANH SINH VIÊN</div>
+        <h1>Hệ Thống Điểm Danh Sinh Viên</h1>
+        <p>Đăng nhập bằng tài khoản quản trị hoặc giáo viên</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label for="username">Tên đăng nhập</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus placeholder="Nhập tên đăng nhập">
+
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+
+        <div id="loginError" class="alert-error hidden"></div>
+        <button id="loginBtn" type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errBox = document.getElementById('loginError');
+    const btn = document.getElementById('loginBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Đang xác thực...';
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || 'Đăng nhập thất bại.');
+        }
+        try {
+          window.sessionStorage.setItem('sc_tab_session', '1');
+        } catch (e) {}
+        window.location.href = '/';
+      } catch (err) {
+        const rawMsg = err && err.message ? String(err.message) : '';
+        const lowMsg = rawMsg.toLowerCase();
+        if (
+          !rawMsg ||
+          lowMsg.includes('networkerror when attempting to fetch resource') ||
+          lowMsg.includes('failed to fetch') ||
+          lowMsg.includes('network request failed') ||
+          lowMsg.includes('load failed') ||
+          lowMsg.includes('err_network') ||
+          lowMsg.includes('the operation was aborted') ||
+          (err && err.name === 'TypeError' && (lowMsg.includes('fetch') || lowMsg.includes('network')))
+        ) {
+          errBox.textContent = 'Không thể kết nối tới máy chủ Webapp. Vui lòng kiểm tra ứng dụng trên trạm chính và kết nối Wi-Fi.';
+        } else {
+          errBox.textContent = rawMsg;
+        }
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Đăng nhập';
+      }
+    });
+  </script>
+</body>
+</html>

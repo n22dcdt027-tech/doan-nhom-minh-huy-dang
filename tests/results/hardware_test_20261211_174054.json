@@ -1,0 +1,1860 @@
+{
+  "meta": {
+    "script": "tests/hardware_test.py",
+    "version": "1.0.0",
+    "started_at": "2026-12-11T17:40:54+07:00",
+    "finished_at": "2026-12-11T17:42:38+07:00",
+    "duration_s": 103.54,
+    "base_url": "http://smartclassroom.local",
+    "ip": "192.168.1.8",
+    "auth_user": "admin",
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "measure_base": "http://192.168.1.8"
+  },
+  "initial_state": {
+    "captured_at": "2026-12-11T17:40:55+07:00",
+    "temp": 30.8,
+    "hum": 74.08,
+    "lux": 185.83,
+    "valid": true,
+    "auto": true,
+    "n": 0,
+    "wait": 300,
+    "lon": 40.0,
+    "loff": 50.0,
+    "fon": 26.0,
+    "foff": 25.0,
+    "con": 32.0,
+    "coff": 28.0,
+    "r": [
+      0,
+      0,
+      0
+    ],
+    "sta_connected": true,
+    "ip": "192.168.1.8",
+    "mdns": "smartclassroom"
+  },
+  "tests": {
+    "A": {
+      "name": "A. Kết nối & mDNS",
+      "passed": true,
+      "issues": [
+        "Mỗi lần gọi qua tên .local tốn thêm ~1041 ms so với IP (chi phí phân giải tên của máy chạy test, không phải của thiết bị)."
+      ],
+      "resolve": {
+        "host": "smartclassroom.local",
+        "samples": [
+          {
+            "ok": true,
+            "ms": 1005.33,
+            "addr": "192.168.1.8",
+            "error": null
+          },
+          {
+            "ok": true,
+            "ms": 1011.42,
+            "addr": "192.168.1.8",
+            "error": null
+          },
+          {
+            "ok": true,
+            "ms": 1012.93,
+            "addr": "192.168.1.8",
+            "error": null
+          },
+          {
+            "ok": true,
+            "ms": 1014.32,
+            "addr": "192.168.1.8",
+            "error": null
+          },
+          {
+            "ok": true,
+            "ms": 1011.48,
+            "addr": "192.168.1.8",
+            "error": null
+          }
+        ],
+        "latency_ms": {
+          "n": 5,
+          "mean": 1011.0959999999999,
+          "min": 1005.33,
+          "max": 1014.32,
+          "stdev": 3.437183439969405,
+          "range": 8.990000000000009
+        }
+      },
+      "mdns": {
+        "target": "http://smartclassroom.local",
+        "attempts": 20,
+        "success": 20,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 20,
+          "mean": 1082.4665,
+          "min": 1055.75,
+          "max": 1154.46,
+          "stdev": 21.723709161578352,
+          "range": 98.71000000000004
+        },
+        "samples": [
+          {
+            "i": 1,
+            "ok": true,
+            "status": 200,
+            "ms": 1102.88,
+            "error": null
+          },
+          {
+            "i": 2,
+            "ok": true,
+            "status": 200,
+            "ms": 1082.02,
+            "error": null
+          },
+          {
+            "i": 3,
+            "ok": true,
+            "status": 200,
+            "ms": 1055.75,
+            "error": null
+          },
+          {
+            "i": 4,
+            "ok": true,
+            "status": 200,
+            "ms": 1081.08,
+            "error": null
+          },
+          {
+            "i": 5,
+            "ok": true,
+            "status": 200,
+            "ms": 1068.87,
+            "error": null
+          },
+          {
+            "i": 6,
+            "ok": true,
+            "status": 200,
+            "ms": 1072.4,
+            "error": null
+          },
+          {
+            "i": 7,
+            "ok": true,
+            "status": 200,
+            "ms": 1078.37,
+            "error": null
+          },
+          {
+            "i": 8,
+            "ok": true,
+            "status": 200,
+            "ms": 1095.97,
+            "error": null
+          },
+          {
+            "i": 9,
+            "ok": true,
+            "status": 200,
+            "ms": 1056.83,
+            "error": null
+          },
+          {
+            "i": 10,
+            "ok": true,
+            "status": 200,
+            "ms": 1093.1,
+            "error": null
+          },
+          {
+            "i": 11,
+            "ok": true,
+            "status": 200,
+            "ms": 1074.05,
+            "error": null
+          },
+          {
+            "i": 12,
+            "ok": true,
+            "status": 200,
+            "ms": 1062.04,
+            "error": null
+          },
+          {
+            "i": 13,
+            "ok": true,
+            "status": 200,
+            "ms": 1098.94,
+            "error": null
+          },
+          {
+            "i": 14,
+            "ok": true,
+            "status": 200,
+            "ms": 1081.78,
+            "error": null
+          },
+          {
+            "i": 15,
+            "ok": true,
+            "status": 200,
+            "ms": 1154.46,
+            "error": null
+          },
+          {
+            "i": 16,
+            "ok": true,
+            "status": 200,
+            "ms": 1063.08,
+            "error": null
+          },
+          {
+            "i": 17,
+            "ok": true,
+            "status": 200,
+            "ms": 1080.07,
+            "error": null
+          },
+          {
+            "i": 18,
+            "ok": true,
+            "status": 200,
+            "ms": 1078.69,
+            "error": null
+          },
+          {
+            "i": 19,
+            "ok": true,
+            "status": 200,
+            "ms": 1073.72,
+            "error": null
+          },
+          {
+            "i": 20,
+            "ok": true,
+            "status": 200,
+            "ms": 1095.23,
+            "error": null
+          }
+        ],
+        "state_fields": {
+          "state_keys_ok": true,
+          "mdns_field": "smartclassroom",
+          "ip_field": "192.168.1.8",
+          "sta_connected": true
+        }
+      },
+      "samples": [
+        {
+          "i": 1,
+          "ok": true,
+          "status": 200,
+          "ms": 1102.88,
+          "error": null
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "status": 200,
+          "ms": 1082.02,
+          "error": null
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "status": 200,
+          "ms": 1055.75,
+          "error": null
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "status": 200,
+          "ms": 1081.08,
+          "error": null
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "status": 200,
+          "ms": 1068.87,
+          "error": null
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "status": 200,
+          "ms": 1072.4,
+          "error": null
+        },
+        {
+          "i": 7,
+          "ok": true,
+          "status": 200,
+          "ms": 1078.37,
+          "error": null
+        },
+        {
+          "i": 8,
+          "ok": true,
+          "status": 200,
+          "ms": 1095.97,
+          "error": null
+        },
+        {
+          "i": 9,
+          "ok": true,
+          "status": 200,
+          "ms": 1056.83,
+          "error": null
+        },
+        {
+          "i": 10,
+          "ok": true,
+          "status": 200,
+          "ms": 1093.1,
+          "error": null
+        },
+        {
+          "i": 11,
+          "ok": true,
+          "status": 200,
+          "ms": 1074.05,
+          "error": null
+        },
+        {
+          "i": 12,
+          "ok": true,
+          "status": 200,
+          "ms": 1062.04,
+          "error": null
+        },
+        {
+          "i": 13,
+          "ok": true,
+          "status": 200,
+          "ms": 1098.94,
+          "error": null
+        },
+        {
+          "i": 14,
+          "ok": true,
+          "status": 200,
+          "ms": 1081.78,
+          "error": null
+        },
+        {
+          "i": 15,
+          "ok": true,
+          "status": 200,
+          "ms": 1154.46,
+          "error": null
+        },
+        {
+          "i": 16,
+          "ok": true,
+          "status": 200,
+          "ms": 1063.08,
+          "error": null
+        },
+        {
+          "i": 17,
+          "ok": true,
+          "status": 200,
+          "ms": 1080.07,
+          "error": null
+        },
+        {
+          "i": 18,
+          "ok": true,
+          "status": 200,
+          "ms": 1078.69,
+          "error": null
+        },
+        {
+          "i": 19,
+          "ok": true,
+          "status": 200,
+          "ms": 1073.72,
+          "error": null
+        },
+        {
+          "i": 20,
+          "ok": true,
+          "status": 200,
+          "ms": 1095.23,
+          "error": null
+        }
+      ],
+      "attempts": 20,
+      "success": 20,
+      "success_rate": 1.0,
+      "latency_ms": {
+        "n": 20,
+        "mean": 1082.4665,
+        "min": 1055.75,
+        "max": 1154.46,
+        "stdev": 21.723709161578352,
+        "range": 98.71000000000004
+      },
+      "state_fields": {
+        "state_keys_ok": true,
+        "mdns_field": "smartclassroom",
+        "ip_field": "192.168.1.8",
+        "sta_connected": true
+      },
+      "ip": {
+        "target": "http://192.168.1.8",
+        "attempts": 20,
+        "success": 20,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 20,
+          "mean": 41.058,
+          "min": 19.75,
+          "max": 79.2,
+          "stdev": 14.664751007271251,
+          "range": 59.45
+        },
+        "samples": [
+          {
+            "i": 1,
+            "ok": true,
+            "status": 200,
+            "ms": 51.12,
+            "error": null
+          },
+          {
+            "i": 2,
+            "ok": true,
+            "status": 200,
+            "ms": 34.95,
+            "error": null
+          },
+          {
+            "i": 3,
+            "ok": true,
+            "status": 200,
+            "ms": 41.18,
+            "error": null
+          },
+          {
+            "i": 4,
+            "ok": true,
+            "status": 200,
+            "ms": 33.96,
+            "error": null
+          },
+          {
+            "i": 5,
+            "ok": true,
+            "status": 200,
+            "ms": 41.27,
+            "error": null
+          },
+          {
+            "i": 6,
+            "ok": true,
+            "status": 200,
+            "ms": 29.16,
+            "error": null
+          },
+          {
+            "i": 7,
+            "ok": true,
+            "status": 200,
+            "ms": 25.18,
+            "error": null
+          },
+          {
+            "i": 8,
+            "ok": true,
+            "status": 200,
+            "ms": 36.46,
+            "error": null
+          },
+          {
+            "i": 9,
+            "ok": true,
+            "status": 200,
+            "ms": 46.54,
+            "error": null
+          },
+          {
+            "i": 10,
+            "ok": true,
+            "status": 200,
+            "ms": 79.2,
+            "error": null
+          },
+          {
+            "i": 11,
+            "ok": true,
+            "status": 200,
+            "ms": 45.61,
+            "error": null
+          },
+          {
+            "i": 12,
+            "ok": true,
+            "status": 200,
+            "ms": 23.4,
+            "error": null
+          },
+          {
+            "i": 13,
+            "ok": true,
+            "status": 200,
+            "ms": 47.69,
+            "error": null
+          },
+          {
+            "i": 14,
+            "ok": true,
+            "status": 200,
+            "ms": 19.75,
+            "error": null
+          },
+          {
+            "i": 15,
+            "ok": true,
+            "status": 200,
+            "ms": 33.4,
+            "error": null
+          },
+          {
+            "i": 16,
+            "ok": true,
+            "status": 200,
+            "ms": 28.22,
+            "error": null
+          },
+          {
+            "i": 17,
+            "ok": true,
+            "status": 200,
+            "ms": 32.87,
+            "error": null
+          },
+          {
+            "i": 18,
+            "ok": true,
+            "status": 200,
+            "ms": 53.0,
+            "error": null
+          },
+          {
+            "i": 19,
+            "ok": true,
+            "status": 200,
+            "ms": 65.53,
+            "error": null
+          },
+          {
+            "i": 20,
+            "ok": true,
+            "status": 200,
+            "ms": 52.67,
+            "error": null
+          }
+        ],
+        "state_fields": {
+          "state_keys_ok": true,
+          "mdns_field": "smartclassroom",
+          "ip_field": "192.168.1.8",
+          "sta_connected": true
+        }
+      },
+      "overhead_ms": 1041.41,
+      "note": "Nhóm A đo cả qua mDNS và IP. Các nhóm B-G dùng IP để đo đúng thời gian phản hồi của thiết bị, không lẫn chi phí phân giải tên .local.",
+      "duration_s": 29.56
+    },
+    "B": {
+      "name": "B. Cảm biến",
+      "passed": true,
+      "issues": [],
+      "samples": [
+        {
+          "i": 1,
+          "at": "2026-12-11T17:41:25+07:00",
+          "elapsed_s": 0.03,
+          "ok": true,
+          "ms": 29.46,
+          "temp": 30.76,
+          "hum": 74.24,
+          "lux": 185.0,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 2,
+          "at": "2026-12-11T17:41:27+07:00",
+          "elapsed_s": 2.207,
+          "ok": true,
+          "ms": 137.43,
+          "temp": 30.8,
+          "hum": 74.25,
+          "lux": 185.0,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 3,
+          "at": "2026-12-11T17:41:29+07:00",
+          "elapsed_s": 4.23,
+          "ok": true,
+          "ms": 91.88,
+          "temp": 30.8,
+          "hum": 74.25,
+          "lux": 186.67,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 4,
+          "at": "2026-12-11T17:41:31+07:00",
+          "elapsed_s": 6.319,
+          "ok": true,
+          "ms": 111.43,
+          "temp": 30.8,
+          "hum": 74.25,
+          "lux": 185.83,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 5,
+          "at": "2026-12-11T17:41:33+07:00",
+          "elapsed_s": 8.347,
+          "ok": true,
+          "ms": 70.08,
+          "temp": 30.8,
+          "hum": 74.25,
+          "lux": 136.67,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 6,
+          "at": "2026-12-11T17:41:35+07:00",
+          "elapsed_s": 10.484,
+          "ok": true,
+          "ms": 138.78,
+          "temp": 30.8,
+          "hum": 74.25,
+          "lux": 188.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 7,
+          "at": "2026-12-11T17:41:37+07:00",
+          "elapsed_s": 12.528,
+          "ok": true,
+          "ms": 113.35,
+          "temp": 30.83,
+          "hum": 74.24,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 8,
+          "at": "2026-12-11T17:41:39+07:00",
+          "elapsed_s": 14.583,
+          "ok": true,
+          "ms": 99.32,
+          "temp": 30.8,
+          "hum": 74.21,
+          "lux": 188.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 9,
+          "at": "2026-12-11T17:41:41+07:00",
+          "elapsed_s": 16.627,
+          "ok": true,
+          "ms": 74.59,
+          "temp": 30.83,
+          "hum": 74.19,
+          "lux": 188.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 10,
+          "at": "2026-12-11T17:41:44+07:00",
+          "elapsed_s": 18.675,
+          "ok": true,
+          "ms": 53.41,
+          "temp": 30.8,
+          "hum": 74.16,
+          "lux": 188.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 11,
+          "at": "2026-12-11T17:41:46+07:00",
+          "elapsed_s": 20.826,
+          "ok": true,
+          "ms": 135.45,
+          "temp": 30.83,
+          "hum": 74.14,
+          "lux": 126.67,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 12,
+          "at": "2026-12-11T17:41:48+07:00",
+          "elapsed_s": 22.885,
+          "ok": true,
+          "ms": 125.19,
+          "temp": 30.8,
+          "hum": 74.1,
+          "lux": 188.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 13,
+          "at": "2026-12-11T17:41:50+07:00",
+          "elapsed_s": 24.937,
+          "ok": true,
+          "ms": 107.93,
+          "temp": 30.83,
+          "hum": 74.09,
+          "lux": 188.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 14,
+          "at": "2026-12-11T17:41:52+07:00",
+          "elapsed_s": 26.987,
+          "ok": true,
+          "ms": 89.75,
+          "temp": 30.87,
+          "hum": 74.08,
+          "lux": 188.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 15,
+          "at": "2026-12-11T17:41:54+07:00",
+          "elapsed_s": 29.033,
+          "ok": true,
+          "ms": 66.42,
+          "temp": 30.87,
+          "hum": 74.06,
+          "lux": 141.67,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 16,
+          "at": "2026-12-11T17:41:56+07:00",
+          "elapsed_s": 31.166,
+          "ok": true,
+          "ms": 131.0,
+          "temp": 30.87,
+          "hum": 74.05,
+          "lux": 186.67,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 17,
+          "at": "2026-12-11T17:41:58+07:00",
+          "elapsed_s": 33.22,
+          "ok": true,
+          "ms": 115.46,
+          "temp": 30.87,
+          "hum": 74.02,
+          "lux": 182.5,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 18,
+          "at": "2026-12-11T17:42:00+07:00",
+          "elapsed_s": 35.279,
+          "ok": true,
+          "ms": 105.82,
+          "temp": 30.9,
+          "hum": 74.02,
+          "lux": 183.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 19,
+          "at": "2026-12-11T17:42:02+07:00",
+          "elapsed_s": 37.309,
+          "ok": true,
+          "ms": 66.04,
+          "temp": 30.9,
+          "hum": 74.02,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 20,
+          "at": "2026-12-11T17:42:04+07:00",
+          "elapsed_s": 39.389,
+          "ok": true,
+          "ms": 78.16,
+          "temp": 30.9,
+          "hum": 74.0,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 21,
+          "at": "2026-12-11T17:42:06+07:00",
+          "elapsed_s": 41.515,
+          "ok": true,
+          "ms": 135.31,
+          "temp": 30.9,
+          "hum": 73.98,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 22,
+          "at": "2026-12-11T17:42:08+07:00",
+          "elapsed_s": 43.57,
+          "ok": true,
+          "ms": 121.25,
+          "temp": 30.9,
+          "hum": 73.96,
+          "lux": 183.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 23,
+          "at": "2026-12-11T17:42:10+07:00",
+          "elapsed_s": 45.604,
+          "ok": true,
+          "ms": 85.88,
+          "temp": 30.9,
+          "hum": 73.94,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 24,
+          "at": "2026-12-11T17:42:13+07:00",
+          "elapsed_s": 47.654,
+          "ok": true,
+          "ms": 67.1,
+          "temp": 30.94,
+          "hum": 73.92,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 25,
+          "at": "2026-12-11T17:42:15+07:00",
+          "elapsed_s": 49.719,
+          "ok": true,
+          "ms": 63.38,
+          "temp": 30.97,
+          "hum": 73.9,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 26,
+          "at": "2026-12-11T17:42:17+07:00",
+          "elapsed_s": 51.852,
+          "ok": true,
+          "ms": 127.67,
+          "temp": 30.97,
+          "hum": 73.86,
+          "lux": 183.33,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 27,
+          "at": "2026-12-11T17:42:19+07:00",
+          "elapsed_s": 53.9,
+          "ok": true,
+          "ms": 105.96,
+          "temp": 30.94,
+          "hum": 73.83,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 28,
+          "at": "2026-12-11T17:42:21+07:00",
+          "elapsed_s": 55.964,
+          "ok": true,
+          "ms": 101.76,
+          "temp": 30.97,
+          "hum": 73.84,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 29,
+          "at": "2026-12-11T17:42:23+07:00",
+          "elapsed_s": 58.013,
+          "ok": true,
+          "ms": 81.84,
+          "temp": 30.97,
+          "hum": 73.82,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "i": 30,
+          "at": "2026-12-11T17:42:25+07:00",
+          "elapsed_s": 60.063,
+          "ok": true,
+          "ms": 61.56,
+          "temp": 31.01,
+          "hum": 73.8,
+          "lux": 184.17,
+          "valid": true,
+          "auto": true,
+          "n": 0,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "target_samples": 30,
+      "actual_samples": 30,
+      "window_s": 60.06,
+      "failed_reads": 0,
+      "valid_true": 30,
+      "valid_ratio": 1.0,
+      "valid_ratio_of_ok": 1.0,
+      "temp": {
+        "n": 30,
+        "mean": 30.871,
+        "min": 30.76,
+        "max": 31.01,
+        "stdev": 0.06758647079469912,
+        "range": 0.25
+      },
+      "hum": {
+        "n": 30,
+        "mean": 74.05733333333333,
+        "min": 73.8,
+        "max": 74.25,
+        "stdev": 0.15026260537709485,
+        "range": 0.45000000000000284
+      },
+      "lux": {
+        "n": 30,
+        "mean": 180.36166666666668,
+        "min": 126.67,
+        "max": 188.33,
+        "stdev": 15.620859414596074,
+        "range": 61.66000000000001
+      },
+      "read_ms": {
+        "n": 30,
+        "mean": 96.422,
+        "min": 29.46,
+        "max": 138.78,
+        "stdev": 29.10579837953848,
+        "range": 109.32
+      },
+      "notes": [
+        "Ánh sáng biến động 61.7 lux trong 60 s (min 126.7, max 188.3) — cần cân nhắc khi đặt ngưỡng lon/loff."
+      ],
+      "duration_s": 60.06
+    },
+    "C": {
+      "name": "C. Điều khiển relay",
+      "passed": true,
+      "issues": [],
+      "mode": {
+        "http_ok": true,
+        "http_status": 200,
+        "auto_after": false
+      },
+      "channels": [
+        {
+          "channel": 0,
+          "on": {
+            "command": "on",
+            "channel": 0,
+            "http_ok": true,
+            "http_status": 200,
+            "http_ms": 50.12,
+            "http_error": null,
+            "confirmed": true,
+            "latency_ms": 102.13,
+            "polls": 1,
+            "state_after": {
+              "r": [
+                1,
+                0,
+                0
+              ],
+              "auto": false,
+              "n": 0
+            }
+          },
+          "off": {
+            "command": "off",
+            "channel": 0,
+            "http_ok": true,
+            "http_status": 200,
+            "http_ms": 25.92,
+            "http_error": null,
+            "confirmed": true,
+            "latency_ms": 74.87,
+            "polls": 1,
+            "state_after": {
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "auto": false,
+              "n": 0
+            }
+          }
+        },
+        {
+          "channel": 1,
+          "on": {
+            "command": "on",
+            "channel": 1,
+            "http_ok": true,
+            "http_status": 200,
+            "http_ms": 28.09,
+            "http_error": null,
+            "confirmed": true,
+            "latency_ms": 58.7,
+            "polls": 1,
+            "state_after": {
+              "r": [
+                0,
+                1,
+                0
+              ],
+              "auto": false,
+              "n": 0
+            }
+          },
+          "off": {
+            "command": "off",
+            "channel": 1,
+            "http_ok": true,
+            "http_status": 200,
+            "http_ms": 53.31,
+            "http_error": null,
+            "confirmed": true,
+            "latency_ms": 99.75,
+            "polls": 1,
+            "state_after": {
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "auto": false,
+              "n": 0
+            }
+          }
+        },
+        {
+          "channel": 2,
+          "on": {
+            "command": "on",
+            "channel": 2,
+            "http_ok": true,
+            "http_status": 200,
+            "http_ms": 33.7,
+            "http_error": null,
+            "confirmed": true,
+            "latency_ms": 58.4,
+            "polls": 1,
+            "state_after": {
+              "r": [
+                0,
+                0,
+                1
+              ],
+              "auto": false,
+              "n": 0
+            }
+          },
+          "off": {
+            "command": "off",
+            "channel": 2,
+            "http_ok": true,
+            "http_status": 200,
+            "http_ms": 49.06,
+            "http_error": null,
+            "confirmed": true,
+            "latency_ms": 100.2,
+            "polls": 1,
+            "state_after": {
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "auto": false,
+              "n": 0
+            }
+          }
+        }
+      ],
+      "all_confirmed": true,
+      "latency_ms": {
+        "n": 6,
+        "mean": 82.34166666666667,
+        "min": 58.4,
+        "max": 102.13,
+        "stdev": 20.9833547524381,
+        "range": 43.73
+      },
+      "note": "Độ trễ = từ lúc gửi lệnh POST đến lúc /state trả về đúng trạng thái; có tính cả thời gian chờ giữa các lần poll (20 ms).",
+      "duration_s": 0.8
+    },
+    "D": {
+      "name": "D. Đồng bộ sĩ số",
+      "passed": true,
+      "issues": [],
+      "cases": [
+        {
+          "sent": 0,
+          "http_ok": true,
+          "http_status": 200,
+          "http_ms": 48.84,
+          "http_error": null,
+          "read_back": 0,
+          "confirmed": true,
+          "latency_ms": 90.66
+        },
+        {
+          "sent": 1,
+          "http_ok": true,
+          "http_status": 200,
+          "http_ms": 31.24,
+          "http_error": null,
+          "read_back": 1,
+          "confirmed": true,
+          "latency_ms": 79.87
+        },
+        {
+          "sent": 3,
+          "http_ok": true,
+          "http_status": 200,
+          "http_ms": 42.04,
+          "http_error": null,
+          "read_back": 3,
+          "confirmed": true,
+          "latency_ms": 77.47
+        },
+        {
+          "sent": 5,
+          "http_ok": true,
+          "http_status": 200,
+          "http_ms": 40.12,
+          "http_error": null,
+          "read_back": 5,
+          "confirmed": true,
+          "latency_ms": 67.07
+        }
+      ],
+      "all_confirmed": true,
+      "latency_ms": {
+        "n": 4,
+        "mean": 78.7675,
+        "min": 67.07,
+        "max": 90.66,
+        "stdev": 9.680944771388106,
+        "range": 23.590000000000003
+      },
+      "duration_s": 0.32
+    },
+    "E": {
+      "name": "E. Cấu hình ngưỡng",
+      "passed": true,
+      "issues": [],
+      "original": {
+        "lon": 40.0,
+        "loff": 50.0,
+        "fon": 26.0,
+        "foff": 25.0,
+        "con": 32.0,
+        "coff": 28.0,
+        "wait": 300
+      },
+      "write": {
+        "http_ok": true,
+        "http_status": 200,
+        "http_ms": 118.14,
+        "body": "OK",
+        "config": {
+          "lon": 320.0,
+          "loff": 420.0,
+          "fon": 27.0,
+          "foff": 25.5,
+          "con": 34.0,
+          "coff": 29.0,
+          "wait": 15
+        },
+        "error": null
+      },
+      "after_write": {
+        "lon": 320.0,
+        "loff": 420.0,
+        "fon": 27.0,
+        "foff": 25.5,
+        "con": 34.0,
+        "coff": 29.0,
+        "wait": 15
+      },
+      "write_diffs": {},
+      "restore": {
+        "http_ok": true,
+        "http_status": 200,
+        "http_ms": 79.65,
+        "error": null
+      },
+      "after_restore": {
+        "lon": 40.0,
+        "loff": 50.0,
+        "fon": 26.0,
+        "foff": 25.0,
+        "con": 32.0,
+        "coff": 28.0,
+        "wait": 300
+      },
+      "restore_diffs": {},
+      "duration_s": 1.02
+    },
+    "F": {
+      "name": "F. Còi",
+      "passed": true,
+      "issues": [],
+      "request": {
+        "method": "POST",
+        "path": "/beep?ms=200&times=2",
+        "http_ok": true,
+        "status": 200,
+        "ms": 47.46,
+        "body": "",
+        "error": null
+      },
+      "device_responsive_after": true,
+      "duration_s": 0.62
+    },
+    "G": {
+      "name": "G. Chế độ tự động",
+      "passed": true,
+      "issues": [],
+      "original_config": {
+        "lon": 40.0,
+        "loff": 50.0,
+        "fon": 26.0,
+        "foff": 25.0,
+        "con": 32.0,
+        "coff": 28.0,
+        "wait": 300
+      },
+      "mode_set": {
+        "http_ok": true,
+        "status": 200
+      },
+      "headcount_set": {
+        "http_ok": true,
+        "status": 200
+      },
+      "force_attempts": [
+        {
+          "strategy": "fan",
+          "config": {
+            "lon": 40.0,
+            "loff": 50.0,
+            "fon": 20.0,
+            "foff": 19.5,
+            "con": 32.0,
+            "coff": 28.0,
+            "wait": 5
+          },
+          "http_ok": true,
+          "http_status": 200,
+          "relays": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "strategy": "fan",
+      "relays_before_n0": [
+        0,
+        1,
+        0
+      ],
+      "n0_command": {
+        "http_ok": true,
+        "status": 200,
+        "ms": 30.74
+      },
+      "timeline": [
+        {
+          "t_s": 0.03,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 0.58,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 0.92,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 1.22,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 1.54,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 1.84,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 2.12,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 2.43,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 2.76,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 3.07,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 3.37,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 3.69,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 4.0,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 4.28,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 4.6,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 4.9,
+          "r": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "t_s": 5.22,
+          "r": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "still_on_at_s": 0.58,
+      "off_at_s": 5.22,
+      "wait_s": 5,
+      "expected_off_window_s": [
+        5,
+        9.0
+      ],
+      "restore_g": {
+        "http_ok": true,
+        "status": 200,
+        "error": null,
+        "verified": true,
+        "diffs": {}
+      },
+      "auto_after_g": true,
+      "duration_s": 7.66
+    }
+  },
+  "cleanup": {
+    "steps": [
+      {
+        "step": "Đọc /state để khôi phục",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "step": "Tạm chuyển chế độ thủ công",
+        "ok": true,
+        "detail": {
+          "http": 200,
+          "auto": false
+        }
+      },
+      {
+        "step": "Tắt cả 3 relay",
+        "ok": true,
+        "detail": {
+          "r": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "step": "Khôi phục ngưỡng + wait",
+        "ok": true,
+        "detail": {
+          "http": 200,
+          "diffs": {}
+        }
+      },
+      {
+        "step": "Khôi phục sĩ số n=0",
+        "ok": true,
+        "detail": {
+          "http": 200,
+          "n": 0
+        }
+      },
+      {
+        "step": "Khôi phục chế độ auto=1",
+        "ok": true,
+        "detail": {
+          "http": 200,
+          "auto": true
+        }
+      }
+    ],
+    "ok": true,
+    "verified": {
+      "auto": true,
+      "n": true,
+      "config": true,
+      "config_diffs": {},
+      "relays": null,
+      "relays_note": "auto=1: relay do firmware tự điều khiển, không so sánh."
+    }
+  },
+  "final_state": {
+    "captured_at": "2026-12-11T17:42:38+07:00",
+    "temp": 31.01,
+    "hum": 73.73,
+    "lux": 183.33,
+    "valid": true,
+    "auto": true,
+    "n": 0,
+    "wait": 300,
+    "lon": 40.0,
+    "loff": 50.0,
+    "fon": 26.0,
+    "foff": 25.0,
+    "con": 32.0,
+    "coff": 28.0,
+    "r": [
+      0,
+      0,
+      0
+    ],
+    "sta_connected": true,
+    "ip": "192.168.1.8",
+    "mdns": "smartclassroom"
+  },
+  "summary": {
+    "total_groups": 7,
+    "passed_groups": 7,
+    "failed_groups": [],
+    "cleanup_ok": true,
+    "overall_pass": true,
+    "verdict": "ĐẠT toàn bộ"
+  },
+  "issues": [
+    "[A] Mỗi lần gọi qua tên .local tốn thêm ~1041 ms so với IP (chi phí phân giải tên của máy chạy test, không phải của thiết bị)."
+  ],
+  "http_log": {
+    "total": 139,
+    "ok": 139,
+    "failed": 0,
+    "success_rate": 1.0,
+    "by_path": {
+      "GET /state": {
+        "count": 113,
+        "ok": 113,
+        "mean_ms": 265.83,
+        "max_ms": 1154.46
+      },
+      "POST /mode": {
+        "count": 4,
+        "ok": 4,
+        "mean_ms": 34.09,
+        "max_ms": 42.06
+      },
+      "POST /relay": {
+        "count": 9,
+        "ok": 9,
+        "mean_ms": 41.98,
+        "max_ms": 63.96
+      },
+      "POST /headcount": {
+        "count": 7,
+        "ok": 7,
+        "mean_ms": 49.33,
+        "max_ms": 123.72
+      },
+      "POST /config": {
+        "count": 5,
+        "ok": 5,
+        "mean_ms": 82.2,
+        "max_ms": 133.06
+      },
+      "POST /beep": {
+        "count": 1,
+        "ok": 1,
+        "mean_ms": 47.46,
+        "max_ms": 47.46
+      }
+    },
+    "errors": [],
+    "slowest": [
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1154.46
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1139.86
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1102.88
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1098.94
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1095.97
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1095.23
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1093.1
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1082.02
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1081.78
+      },
+      {
+        "method": "GET",
+        "path": "/state",
+        "status": 200,
+        "ms": 1081.08
+      }
+    ]
+  }
+}

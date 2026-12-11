@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hệ Thống Điểm Danh Sinh Viên - Webapp</title>
+  <script>
+    (function () {
+      try {
+        if (!window.sessionStorage.getItem('sc_tab_session')) {
+          document.documentElement.style.visibility = 'hidden';
+          fetch('/api/logout', { method: 'POST', keepalive: true })
+            .catch(function () {})
+            .finally(function () { window.location.replace('/login'); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_v }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="title-group">
+        <h1>HỆ THỐNG ĐIỂM DANH SINH VIÊN</h1>
+      </div>
+      <span id="debugBadge" class="badge badge-warn hidden">CHẾ ĐỘ DEBUG ĐANG BẬT</span>
+    </div>
+    <div class="topbar-right">
+      <div id="serverClock" class="clock-box">--:--:-- - --/--/----</div>
+      <div class="user-box">
+        <span id="userFullName" class="user-name">{{ user.full_name }}</span>
+        <span id="userRoleLabel" class="role-pill">{{ user.role_label }}</span>
+      </div>
+      <button id="btnLogout" type="button" class="btn btn-secondary desktop-only">Đăng xuất</button>
+    </div>
+  </header>
+
+  <nav class="tabbar">
+    <button type="button" class="tab-btn active" data-tab="dashboard">Giám sát Trực tiếp</button>
+    <button type="button" class="tab-btn" id="tabBtnStudents" data-tab="students">Danh sách Sinh viên</button>
+    <button type="button" class="tab-btn" id="tabBtnReports" data-tab="reports">Báo cáo Điểm danh</button>
+    <button type="button" class="tab-btn hidden" id="tabBtnSettings" data-tab="settings">Cấu hình</button>
+    <button type="button" class="tab-btn hidden" id="tabBtnDebug" data-tab="debug">Chế độ Debug</button>
+    <button type="button" class="tab-btn" id="tabBtnProfile" data-tab="profile">Thông tin Người Quản trị</button>
+    <button id="btnLogoutMobile" type="button" class="btn btn-secondary mobile-only mobile-logout-btn">Đăng xuất</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div id="techNotice" class="panel notice-panel hidden">
+        <strong>Tài khoản Kỹ thuật viên:</strong> Dữ liệu cá nhân sinh viên và nhật ký điểm danh được ẩn để bảo mật. Bạn có thể theo dõi trạng thái kỹ thuật của 2 camera và số lượng nhận diện trực tiếp.
+      </div>
+
+      <div id="statsRow" class="stats-grid">
+        <div class="stat-card stat-card-wide">
+          <div class="stat-label">Tổng Sinh Viên</div>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Đúng Giờ</div>
+          <div id="statOntime" class="stat-value text-green">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Đi Trễ</div>
+          <div id="statLate" class="stat-value text-amber">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Về Sớm</div>
+          <div id="statEarly" class="stat-value text-blue">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Vắng Mặt</div>
+          <div id="statAbsent" class="stat-value text-red">0</div>
+        </div>
+      </div>
+
+      <div class="session-strip">
+        <div>
+          Ca hiện tại: <strong id="activeSessionName">--</strong>
+          <span id="activeSessionHours" class="muted"></span>
+        </div>
+        <div class="muted" id="teacherScopeInfo"></div>
+      </div>
+
+      <div id="regModeStrip" class="reg-mode-strip">
+        <div class="reg-mode-info">
+          <strong id="dashRegDetailText">Lịch hẹn đăng ký tiếp theo: Chưa có lịch hẹn tiếp theo</strong>
+        </div>
+      </div>
+
+      <div class="cameras-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Camera Điểm Danh Cửa Lớp</h2>
+            <span id="camInMeta" class="meta-pill">Chờ tín hiệu</span>
+          </div>
+          <div class="video-frame">
+            <img id="streamIn" src="/api/stream/in" alt="Camera Điểm Danh Cửa Lớp">
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Camera Đếm Số Lượng Sinh Viên</h2>
+            <span id="camOutMeta" class="meta-pill">Chờ tín hiệu</span>
+          </div>
+          <div class="video-frame">
+            <img id="streamCount" src="/api/stream/count" alt="Camera Đếm Sĩ Số">
+          </div>
+          <div class="headcount-bar">
+            <span>Số SV trong lớp: <strong id="camHeadcountVal">0</strong></span>
+            <span id="camHeadcountDelta" class="muted">Biến động: Ổn định</span>
+          </div>
+        </article>
+      </div>
+
+      <article id="espDashboardPanel" class="panel esp-dashboard-panel">
+        <div class="panel-header">
+          <h2>Môi Trường Lớp Học &amp; Thiết Bị ESP32</h2>
+        </div>
+        <div class="esp-metrics-grid">
+          <div class="esp-metric-card">
+            <div class="esp-metric-label">Nhiệt độ</div>
+            <div id="espTempVal" class="esp-metric-value">-- °C</div>
+          </div>
+          <div class="esp-metric-card">
+            <div class="esp-metric-label">Độ ẩm</div>
+            <div id="espHumVal" class="esp-metric-value">-- %</div>
+          </div>
+          <div class="esp-metric-card">
+            <div class="esp-metric-label">Ánh sáng</div>
+            <div id="espLuxVal" class="esp-metric-value">-- lux</div>
+          </div>
+          <div class="esp-metric-card">
+            <div class="esp-metric-label">Trạng thái</div>
+            <div id="espRelayLine" class="esp-relay-line">
+              <span id="espRelay0Badge" class="relay-item-off">Đèn: TẮT</span><span class="relay-sep">|</span><span id="espRelay1Badge" class="relay-item-off">Quạt: TẮT</span><span class="relay-sep">|</span><span id="espRelay2Badge" class="relay-item-off">Máy lạnh: TẮT</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div id="attendanceBottomGrid" class="bottom-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Nhật Ký Điểm Danh</h2>
+            <span id="logCountBadge" class="meta-pill">0 bản ghi</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ca Học</th>
+                  <th>MSSV</th>
+                  <th>Họ và Tên</th>
+                  <th>Lớp</th>
+                  <th>Giờ Vào</th>
+                  <th>Giờ Ra</th>
+                  <th>Trạng Thái</th>
+                </tr>
+              </thead>
+              <tbody id="liveLogsBody">
+                <tr><td colspan="7" class="empty-cell">Chưa có dữ liệu điểm danh hôm nay.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="side-stack">
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Nhận Diện Gần Nhất</h2>
+            </div>
+            <div class="recent-card">
+              <div id="recentName" class="recent-name">Chưa có lượt quét</div>
+              <div id="recentCode" class="recent-meta">MSSV: --</div>
+              <div id="recentStatus" class="recent-meta">Trạng thái: --</div>
+              <div id="recentTime" class="recent-meta">Thời gian: --</div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Cảnh Báo Người Lạ</h2>
+            </div>
+            <ul id="alertsList" class="alerts-list">
+              <li class="muted">Chưa có cảnh báo nào.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REPORTS -->
+    <section id="tab-reports" class="tab-panel">
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Báo Cáo Điểm Danh & Xuất Excel</h2>
+        </div>
+        <form id="reportFilterForm" class="filter-bar">
+          <div class="filter-field">
+            <label for="repDate">Chọn ngày:</label>
+            <div class="dmy-wrap">
+              <input id="repDate" type="text" class="dmy-date-input" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" required>
+              <button type="button" class="dmy-cal-btn" data-target="repDate" aria-label="Chọn ngày">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="filter-field">
+            <label for="repClass">Lớp:</label>
+            <select id="repClass">
+              <option value="">Tất cả</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="repSession">Ca học:</label>
+            <select id="repSession">
+              <option value="">Tất cả</option>
+            </select>
+          </div>
+          <div class="filter-actions report-filter-actions">
+            <button type="submit" class="btn btn-primary report-view-btn">Xem điểm danh</button>
+            <button id="btnRepMarkAbsent" type="button" class="btn btn-secondary">Chốt danh sách vắng</button>
+            <button id="btnRepEditMode" type="button" class="btn btn-secondary">Chỉnh sửa danh sách</button>
+            <button id="btnRepBatchDelete" type="button" class="btn btn-danger-outline">Xóa điểm danh</button>
+            <button id="btnExportExcel" type="button" class="btn btn-secondary">Xuất file Excel</button>
+          </div>
+        </form>
+
+        <div id="repDebugNotice" class="panel debug-notice-bar hidden">Đang xem dữ liệu điểm danh Thử nghiệm - Chế độ Debug</div>
+        <div id="repMsg" class="status-msg" style="margin-bottom: 10px;"></div>
+
+        <div id="reportSummary" class="summary-chips">
+          <span class="chip">Tổng bản ghi: <strong id="repSumTotal">0</strong></span>
+          <span class="chip text-green">Đúng giờ: <strong id="repSumOntime">0</strong></span>
+          <span class="chip text-amber">Đi trễ: <strong id="repSumLate">0</strong></span>
+          <span class="chip text-blue">Về sớm: <strong id="repSumEarly">0</strong></span>
+          <span class="chip text-red">Vắng: <strong id="repSumAbsent">0</strong></span>
+        </div>
+
+        <div class="table-wrap table-wrap-tall">
+          <table>
+            <thead>
+              <tr>
+                <th id="repChkHeader" class="text-center chk-col hidden"><input id="chkRepSelectAll" type="checkbox" aria-label="Chọn tất cả"></th>
+                <th>ID</th>
+                <th>MSSV</th>
+                <th>Họ và Tên</th>
+                <th>Lớp</th>
+                <th>Ngày</th>
+                <th>Ca Học</th>
+                <th>Giờ Vào</th>
+                <th>Giờ Ra</th>
+                <th>Trạng Thái</th>
+                <th>Ghi Chú</th>
+              </tr>
+            </thead>
+            <tbody id="reportLogsBody">
+              <tr><td colspan="10" class="empty-cell">Chọn ngày và nhấn Lọc dữ liệu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB STUDENTS -->
+    <section id="tab-students" class="tab-panel">
+      <div class="settings-stack">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Danh Sách Sinh Viên</h2>
+            <div class="inline-actions">
+              <span id="stuCountBadge" class="meta-pill">Tổng số sinh viên: 0</span>
+              <button id="btnStuManageClasses" type="button" class="btn btn-secondary btn-sm hidden">Quản lý lớp học...</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-field">
+              <label for="stuClassFilter">Lớp:</label>
+              <select id="stuClassFilter">
+                <option value="">Tất cả</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="stuEditHint" class="stu-edit-hint">Chế độ xem. Nhấn 'Chỉnh sửa danh sách' để sửa thông tin trực tiếp trên bảng.</div>
+          <div id="stuMsg" class="status-msg" style="margin-bottom: 10px;"></div>
+
+          <div class="table-wrap table-wrap-tall">
+            <table>
+              <thead>
+                <tr>
+                  <th id="stuChkHeader" class="text-center chk-col hidden"><input id="chkStuSelectAll" type="checkbox" aria-label="Chọn tất cả"></th>
+                  <th>ID</th>
+                  <th>MSSV</th>
+                  <th>Họ và Tên</th>
+                  <th>Lớp</th>
+                </tr>
+              </thead>
+              <tbody id="stuTableBody">
+                <tr><td colspan="4" class="empty-cell">Đang tải danh sách sinh viên...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inline-actions" style="margin-top: 12px;">
+            <button id="btnStuEditMode" type="button" class="btn btn-secondary hidden">Chỉnh sửa danh sách</button>
+            <button id="btnStuSaveChanges" type="button" class="btn btn-primary hidden" disabled>Lưu thay đổi</button>
+            <button id="btnStuRefresh" type="button" class="btn btn-secondary">Làm mới danh sách</button>
+            <button id="btnStuBatchDelete" type="button" class="btn btn-danger-outline hidden" disabled>Xóa sinh viên đã chọn</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS (super_admin & technician) -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-stack">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Cấu Hình Ca Học</h2>
+            <div class="inline-actions">
+              <button id="btnAddSession" type="button" class="btn btn-secondary btn-sm">Thêm ca học</button>
+              <button id="btnDelSession" type="button" class="btn btn-danger-outline btn-sm">Xóa ca đang chọn</button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="filter-field">
+              <label for="cfgSessionSelect">Chọn ca học</label>
+              <select id="cfgSessionSelect"></select>
+            </div>
+            <div class="filter-field">
+              <label for="cfgSessionName">Tên ca học</label>
+              <input id="cfgSessionName" type="text" placeholder="Ca 1">
+            </div>
+            <label class="checkbox-inline">
+              <input id="cfgUseAmPm" type="checkbox">
+              <span>Hiển thị định dạng 12 giờ (AM/PM)</span>
+            </label>
+          </div>
+
+          <div class="form-grid-4">
+            <div class="filter-field">
+              <label for="cfgCheckinOpen">Giờ mở cổng</label>
+              <input id="cfgCheckinOpen" type="time" required>
+            </div>
+            <div class="filter-field">
+              <label for="cfgClassStart">Giờ bắt đầu ca</label>
+              <input id="cfgClassStart" type="time" required>
+            </div>
+            <div class="filter-field">
+              <label for="cfgLateThreshold">Hạn chót đúng giờ</label>
+              <input id="cfgLateThreshold" type="time" required>
+            </div>
+            <div class="filter-field">
+              <label for="cfgCheckinCutoff">Giờ đóng cổng</label>
+              <input id="cfgCheckinCutoff" type="time" required>
+            </div>
+            <div class="filter-field">
+              <label for="cfgEarlyThreshold">Hạn chót về sớm</label>
+              <input id="cfgEarlyThreshold" type="time" required>
+            </div>
+            <div class="filter-field">
+              <label for="cfgClassEnd">Giờ kết thúc ca</label>
+              <input id="cfgClassEnd" type="time" required>
+            </div>
+            <div class="filter-field">
+              <label for="cfgTransitionCutoff">Giờ chuyển ca kế tiếp</label>
+              <input id="cfgTransitionCutoff" type="time" required>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Cấu Hình Camera &amp; Nhận Diện</h2>
+          </div>
+          <div class="cam-sources-grid">
+            <div class="cam-source-card">
+              <div class="filter-field">
+                <label for="cfgCamInType">Nguồn Camera Cửa</label>
+                <select id="cfgCamInType">
+                  <option value="webcam">Webcam / USB</option>
+                  <option value="ip">Camera IP</option>
+                  <option value="file">Tệp video</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label>Tùy chọn nguồn Cửa</label>
+                <div id="camInOptWebcam" class="cam-opt-row cam-usb-wrap">
+                  <input id="cfgCamInIdx" type="number" min="0" max="9" step="1" value="0">
+                  <span class="muted cam-usb-hint">Chỉ số cổng USB</span>
+                </div>
+                <div id="camInOptIp" class="cam-opt-row hidden">
+                  <input id="cfgCamInUrl" type="text" placeholder="http://192.168.1.xxx:4747/video hoặc rtsp://...">
+                </div>
+                <div id="camInOptFile" class="cam-opt-row cam-file-row hidden">
+                  <input id="cfgCamInFile" type="text" placeholder="Đường dẫn tệp video...">
+                  <button id="btnCamInBrowse" type="button" class="btn btn-secondary btn-sm">Chọn tệp...</button>
+                  <input id="inpCamInUpload" type="file" accept=".mp4,.avi,.mkv,.mov,video/*" class="hidden">
+                </div>
+              </div>
+            </div>
+
+            <div class="cam-source-card">
+              <div class="filter-field">
+                <label for="cfgCamOutType">Nguồn Camera Gắn Tường</label>
+                <select id="cfgCamOutType">
+                  <option value="webcam">Webcam / USB</option>
+                  <option value="ip">Camera IP</option>
+                  <option value="file">Tệp video</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label>Tùy chọn nguồn Gắn Tường</label>
+                <div id="camOutOptWebcam" class="cam-opt-row cam-usb-wrap">
+                  <input id="cfgCamOutIdx" type="number" min="0" max="9" step="1" value="1">
+                  <span class="muted cam-usb-hint">Chỉ số cổng USB</span>
+                </div>
+                <div id="camOutOptIp" class="cam-opt-row hidden">
+                  <input id="cfgCamOutUrl" type="text" placeholder="http://192.168.1.xxx:4747/video hoặc rtsp://...">
+                </div>
+                <div id="camOutOptFile" class="cam-opt-row cam-file-row hidden">
+                  <input id="cfgCamOutFile" type="text" placeholder="Đường dẫn tệp video...">
+                  <button id="btnCamOutBrowse" type="button" class="btn btn-secondary btn-sm">Chọn tệp...</button>
+                  <input id="inpCamOutUpload" type="file" accept=".mp4,.avi,.mkv,.mov,video/*" class="hidden">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="filter-field">
+              <label for="cfgFaceThreshold">Ngưỡng nhận diện khuôn mặt</label>
+              <input id="cfgFaceThreshold" type="number" min="0.3" max="0.9" step="0.05">
+            </div>
+            <div class="filter-field">
+              <label for="cfgVerifyDuration">Thời gian chờ xác thực</label>
+              <input id="cfgVerifyDuration" type="number" min="1.0" max="10.0" step="0.5">
+            </div>
+            <div class="filter-field">
+              <label for="cfgVerifyRatio">Tỷ lệ frame hợp lệ tối thiểu</label>
+              <input id="cfgVerifyRatio" type="number" min="10" max="100" step="5">
+            </div>
+            <div class="filter-field">
+              <label for="cfgHeadcountConf">Ngưỡng tin cậy đếm người</label>
+              <input id="cfgHeadcountConf" type="number" min="0.1" max="0.7" step="0.05">
+            </div>
+            <div class="filter-field">
+              <label class="checkbox-inline" style="margin-top: 22px;">
+                <input id="cfgAntiSpoof" type="checkbox">
+                <span>Bật chống ảnh giả</span>
+              </label>
+            </div>
+            <div class="filter-field">
+              <label for="cfgSpoofThresh">Ngưỡng tin cậy chống giả mạo</label>
+              <input id="cfgSpoofThresh" type="number" min="0.5" max="0.99" step="0.05">
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Cấu Hình Lọc Mặt Gần Nhất &amp; Góc Nhìn Thẳng</h2>
+          </div>
+          <div class="form-grid-4">
+            <div class="filter-field">
+              <label for="cfgMinFaceSize">Kích thước mặt tối thiểu</label>
+              <input id="cfgMinFaceSize" type="number" min="5" max="50" step="1">
+            </div>
+            <div class="filter-field">
+              <label for="cfgStrictness">Độ khắt khe góc nhìn thẳng</label>
+              <select id="cfgStrictness">
+                <option value="lenient">Dễ dãi</option>
+                <option value="standard">Tiêu chuẩn</option>
+                <option value="strict">Nghiêm ngặt</option>
+                <option value="custom">Tùy chỉnh</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="cfgMaxRoll">Góc nghiêng đầu tối đa</label>
+              <input id="cfgMaxRoll" type="number" min="5" max="45" step="1">
+            </div>
+            <div class="filter-field">
+              <label for="cfgMaxYaw">Độ lệch xoay mặt tối đa</label>
+              <input id="cfgMaxYaw" type="number" min="10" max="60" step="5">
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Cấu Hình Kết Nối ESP32 &amp; Webapp LAN</h2>
+            <div class="esp-badges-wrap">
+              <span id="espConnBadge" class="meta-pill">Chưa kết nối</span>
+              <span id="espModeBadge" class="meta-pill">Tự động</span>
+            </div>
+          </div>
+          <div class="esp-conn-grid">
+            <div class="filter-field">
+              <label class="checkbox-inline" style="margin-top: 20px;">
+                <input id="cfgEspEnabled" type="checkbox">
+                <span>Kích hoạt tích hợp ESP32</span>
+              </label>
+            </div>
+            <div class="filter-field">
+              <label for="cfgEspHost">Địa chỉ IP hoặc Host ESP32</label>
+              <input id="cfgEspHost" type="text" placeholder="smartclassroom.local" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label for="cfgEspUser">Tài khoản HTTP ESP32</label>
+              <input id="cfgEspUser" type="text" placeholder="admin" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label for="cfgEspPass">Mật khẩu HTTP ESP32</label>
+              <input id="cfgEspPass" type="password" placeholder="admin123" autocomplete="new-password">
+            </div>
+
+            <div class="esp-conn-from-2">
+              <button id="btnTestEsp32" type="button" class="btn btn-secondary">Kiểm tra kết nối ESP32</button>
+              <span id="espTestMsg" class="status-msg"></span>
+            </div>
+
+            <div class="filter-field esp-conn-col-1">
+              <label class="checkbox-inline" style="margin-top: 20px;">
+                <input id="cfgWebEnabled" type="checkbox">
+                <span>Tự bật Webapp LAN cùng app gốc</span>
+              </label>
+            </div>
+            <div class="filter-field esp-conn-col-2">
+              <label for="cfgWebHost">Địa chỉ Host Webapp LAN</label>
+              <input id="cfgWebHost" type="text" placeholder="webapp-smartclassroom.local" autocomplete="off">
+            </div>
+            <div class="filter-field esp-conn-col-3">
+              <label for="cfgWebPort">Cổng Webapp LAN</label>
+              <input id="cfgWebPort" type="number" min="1024" max="65535" step="1">
+            </div>
+          </div>
+
+          <hr class="panel-divider">
+
+          <h3 class="esp-subhead">Cấu Hình Wi-Fi Local Cho ESP32</h3>
+          <p class="debug-desc muted">
+            Đổi mạng Wi-Fi 2.4 GHz mà ESP32 kết nối tới. Nếu sau khi đổi ESP32 không vào được mạng mới, thiết bị sẽ mở lại điểm phát dự phòng SmartClassroom tại địa chỉ 192.168.4.1 để cứu hộ.
+          </p>
+          <div class="form-grid-3">
+            <div class="filter-field">
+              <label for="espWifiSsid">Tên Wi-Fi mới</label>
+              <input id="espWifiSsid" type="text" placeholder="Nhập SSID Wi-Fi 2.4 GHz" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label for="espWifiPass">Mật khẩu Wi-Fi</label>
+              <input id="espWifiPass" type="password" placeholder="Nhập mật khẩu Wi-Fi" autocomplete="new-password">
+            </div>
+            <div class="filter-field filter-field-end">
+              <label class="checkbox-inline checkbox-align-input">
+                <input id="chkEspWifiShowPass" type="checkbox">
+                <span>Hiện mật khẩu</span>
+              </label>
+            </div>
+          </div>
+          <div class="inline-actions" style="margin-top: 10px;">
+            <button id="btnEspSaveWifi" type="button" class="btn btn-primary">Lưu Wi-Fi và Kết nối lại</button>
+            <span id="espWifiMsg" class="status-msg"></span>
+          </div>
+        </article>
+
+        <article class="panel" id="cfgEspThreshBox">
+          <div class="panel-header">
+            <h2>Cấu Hình Ngưỡng Cảm Biến &amp; Buzzer ESP32</h2>
+          </div>
+          <div class="dbg-sublabel">Ngưỡng cảm biến tự động</div>
+          <div class="form-grid-4">
+            <div class="filter-field">
+              <label for="espLon">Bật đèn khi lux dưới</label>
+              <input id="espLon" type="number" step="10" min="0">
+            </div>
+            <div class="filter-field">
+              <label for="espLoff">Tắt đèn khi lux từ</label>
+              <input id="espLoff" type="number" step="10" min="0">
+            </div>
+            <div class="filter-field">
+              <label for="espFon">Bật quạt từ °C</label>
+              <input id="espFon" type="number" step="0.5" min="10" max="50">
+            </div>
+            <div class="filter-field">
+              <label for="espFoff">Tắt quạt dưới °C</label>
+              <input id="espFoff" type="number" step="0.5" min="10" max="50">
+            </div>
+            <div class="filter-field">
+              <label for="espCon">Bật máy lạnh từ °C</label>
+              <input id="espCon" type="number" step="0.5" min="10" max="50">
+            </div>
+            <div class="filter-field">
+              <label for="espCoff">Tắt máy lạnh dưới °C</label>
+              <input id="espCoff" type="number" step="0.5" min="10" max="50">
+            </div>
+            <div class="filter-field">
+              <label for="espWait">Chờ tắt khi phòng trống - giây</label>
+              <input id="espWait" type="number" step="10" min="5" max="3600">
+            </div>
+          </div>
+          <div class="inline-actions" style="margin-top: 10px; margin-bottom: 12px;">
+            <button id="btnEspSaveThresholds" type="button" class="btn btn-primary">Lưu ngưỡng xuống ESP32</button>
+          </div>
+
+          <hr class="panel-divider">
+
+          <div class="dbg-sublabel">Cấu hình Buzzer điểm danh &amp; cảnh báo</div>
+          <div class="settings-row">
+            <label class="checkbox-inline">
+              <input id="chkEspBeepAtt" type="checkbox">
+              <span>Bật Buzzer khi điểm danh thành công</span>
+            </label>
+            <label class="checkbox-inline">
+              <input id="chkEspBeepStranger" type="checkbox">
+              <span>Bật Buzzer cảnh báo người lạ</span>
+            </label>
+            <button id="btnEspSaveBuzzer" type="button" class="btn btn-secondary">Lưu cấu hình Buzzer</button>
+          </div>
+          <div id="espConfigMsg" class="status-msg"></div>
+        </article>
+
+        <article class="panel" id="cfgRegModeBox">
+          <div class="panel-header">
+            <h2>Cấu Hình Chế Độ Đăng Ký Sinh Viên</h2>
+            <span id="cfgRegStatusBadge" class="meta-pill">Đang tắt</span>
+          </div>
+          <div class="settings-row">
+            <div class="filter-field">
+              <label for="cfgRegManualMax">Tự tắt Thủ công sau khi bật - phút</label>
+              <input id="cfgRegManualMax" type="number" min="0" max="1440" step="1">
+            </div>
+            <div class="filter-field">
+              <label for="cfgRegManualIdle">Tự tắt sau lượt đăng ký cuối - phút</label>
+              <input id="cfgRegManualIdle" type="number" min="0" max="1440" step="1">
+            </div>
+            <div class="inline-actions" style="min-height: 36px;">
+              <button id="btnSettingsRegManualToggle" type="button" class="btn btn-secondary">Mở Đăng ký Thủ công</button>
+              <span id="regManualCfgMsg" class="status-msg"></span>
+            </div>
+          </div>
+
+          <hr class="panel-divider">
+
+          <h3 class="esp-subhead">Lịch Hẹn Chế Độ Đăng Ký Theo Ngày Cụ Thể</h3>
+          <div class="form-grid-4">
+            <div class="filter-field">
+              <label for="cfgRegDate">Ngày</label>
+              <div class="dmy-wrap">
+                <input id="cfgRegDate" type="text" class="dmy-date-input" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+                <button type="button" class="dmy-cal-btn" data-target="cfgRegDate" aria-label="Chọn ngày">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+              </div>
+            </div>
+            <div class="filter-field">
+              <label for="cfgRegStart">Từ giờ</label>
+              <input id="cfgRegStart" type="time" value="08:00">
+            </div>
+            <div class="filter-field">
+              <label for="cfgRegEnd">Đến giờ</label>
+              <input id="cfgRegEnd" type="time" value="09:00">
+            </div>
+            <div class="filter-field">
+              <label for="cfgRegNote">Ghi chú</label>
+              <input id="cfgRegNote" type="text" placeholder="Ví dụ: Lớp mới nhập học">
+            </div>
+          </div>
+          <div class="inline-actions" style="margin-top: 10px; margin-bottom: 12px;">
+            <button id="btnAddRegSchedule" type="button" class="btn btn-primary btn-sm">Thêm lịch hẹn</button>
+            <button id="btnDelSelectedRegSchedules" type="button" class="btn btn-danger-outline btn-sm" disabled>Xóa lịch đã chọn</button>
+            <span id="regSchedMsg" class="status-msg"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-center chk-col"><input id="chkRegSchedSelectAll" type="checkbox" aria-label="Chọn tất cả"></th>
+                  <th>Ngày</th>
+                  <th>Từ giờ</th>
+                  <th>Đến giờ</th>
+                  <th>Ghi chú</th>
+                  <th class="text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="cfgRegScheduleBody">
+                <tr><td colspan="6" class="empty-cell">Chưa có lịch hẹn nào.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="settings-footer">
+          <button id="btnSaveSettings" type="button" class="btn btn-primary">Lưu cấu hình hệ thống</button>
+          <span id="settingsMsg" class="status-msg"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DEBUG (super_admin only) -->
+    <section id="tab-debug" class="tab-panel">
+      <div class="settings-stack">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Kích Hoạt Chế Độ Debug</h2>
+          </div>
+          <p class="debug-desc">
+            Khi bật Chế độ Debug, hệ thống sử dụng đồng hồ giả lập độc lập và bảng điểm danh thử nghiệm tách biệt hoàn toàn với dữ liệu thật. Khi tắt Debug, dữ liệu ảo tự động được dọn sạch và ESP32 tự quay về chế độ Tự động.
+          </p>
+          <div class="debug-actions">
+            <button id="btnToggleDebug" type="button" class="btn btn-primary">Bật Chế độ Debug</button>
+            <label class="checkbox-inline">
+              <input id="chkDbgMultipleScans" type="checkbox">
+              <span>Cho phép quét điểm danh nhiều lần trong một ca</span>
+            </label>
+            <span id="debugActionMsg" class="status-msg"></span>
+          </div>
+        </article>
+
+        <article class="panel debug-box" id="dbgClockBox">
+          <div class="panel-header">
+            <h2>Đồng Hồ Giả Lập Độc Lập</h2>
+            <span id="dbgClockReadout" class="meta-pill">--</span>
+          </div>
+          <div class="settings-row">
+            <div class="filter-field">
+              <label for="dbgDateInput">Ngày giả lập</label>
+              <div class="dmy-wrap">
+                <input id="dbgDateInput" type="text" class="dmy-date-input" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+                <button type="button" class="dmy-cal-btn" data-target="dbgDateInput" aria-label="Chọn ngày">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+              </div>
+            </div>
+            <div class="filter-field">
+              <label for="dbgTimeInput">Giờ giả lập</label>
+              <input id="dbgTimeInput" type="time" step="1">
+            </div>
+            <label class="checkbox-inline">
+              <input id="chkDbgFreeze" type="checkbox">
+              <span>Đóng băng giờ</span>
+            </label>
+            <button id="btnDbgApplyClock" type="button" class="btn btn-primary">Cập nhật thời gian giả lập</button>
+          </div>
+
+          <div class="dbg-sublabel">Nhảy nhanh đến các mốc ca học:</div>
+          <div id="dbgQuickShifts" class="inline-actions"></div>
+
+          <div class="dbg-sublabel">Điều chỉnh bước nhảy thời gian:</div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-secondary btn-sm dbg-adj-btn" data-hours="-1" data-minutes="0">-1 giờ</button>
+            <button type="button" class="btn btn-secondary btn-sm dbg-adj-btn" data-hours="1" data-minutes="0">+1 giờ</button>
+            <button type="button" class="btn btn-secondary btn-sm dbg-adj-btn" data-hours="0" data-minutes="-5">-5 phút</button>
+            <button type="button" class="btn btn-secondary btn-sm dbg-adj-btn" data-hours="0" data-minutes="5">+5 phút</button>
+            <button id="btnDbgSyncNow" type="button" class="btn btn-secondary btn-sm">Đồng bộ giờ thực tế hiện tại</button>
+          </div>
+        </article>
+
+        <article class="panel debug-box" id="dbgMockBox">
+          <div class="panel-header">
+            <h2>Dữ Liệu Lớp Học và Sinh Viên Ảo</h2>
+          </div>
+          <div class="settings-row">
+            <div class="filter-field flex-grow">
+              <label for="dbgMockClasses">Tên các lớp ảo</label>
+              <input id="dbgMockClasses" type="text" value="LỚP_TEST_A, LỚP_TEST_B">
+            </div>
+            <div class="filter-field field-compact">
+              <label for="dbgMockCount">Số SV mỗi lớp</label>
+              <input id="dbgMockCount" type="number" min="1" max="20" value="3">
+            </div>
+            <button id="btnDbgCreateMock" type="button" class="btn btn-primary">Tạo dữ liệu ảo</button>
+            <button id="btnDbgClearMock" type="button" class="btn btn-danger-outline">Xóa sạch dữ liệu ảo</button>
+          </div>
+          <div id="dbgMockMsg" class="status-msg"></div>
+        </article>
+
+        <article class="panel debug-box" id="dbgSimBox">
+          <div class="panel-header">
+            <h2>Giả Lập Quét Điểm Danh</h2>
+          </div>
+          <div class="settings-row">
+            <div class="filter-field flex-grow">
+              <label for="dbgStudentSelect">Chọn sinh viên ảo</label>
+              <select id="dbgStudentSelect"></select>
+            </div>
+            <div class="sim-btn-pair">
+              <button id="btnDbgSimIn" type="button" class="btn btn-primary">Giả lập Quét Cổng Vào</button>
+              <button id="btnDbgSimOut" type="button" class="btn btn-secondary">Giả lập Quét Cổng Ra</button>
+            </div>
+            <button id="btnDbgSimStranger" type="button" class="btn btn-danger-outline sim-stranger-btn">Giả lập Cảnh báo Người Lạ</button>
+          </div>
+        </article>
+
+        <article class="panel debug-box" id="dbgUtilBox">
+          <div class="panel-header">
+            <h2>Tiện Ích Dữ Liệu Kiểm Thử</h2>
+          </div>
+          <div class="inline-actions">
+            <button id="btnDbgClearDate" type="button" class="btn btn-secondary">Xóa điểm danh ngày giả lập hiện tại</button>
+            <button id="btnClearDebug" type="button" class="btn btn-danger-outline">Xóa sạch toàn bộ dữ liệu Debug</button>
+          </div>
+        </article>
+
+        <article class="panel debug-box" id="dbgEspBox">
+          <div class="panel-header">
+            <h2>Điều Khiển Thủ Công &amp; Kiểm Thử ESP32</h2>
+            <div class="esp-badges-wrap">
+              <span id="espTabConnBadge" class="meta-pill">Chưa kết nối</span>
+              <span id="espTabModeText" class="meta-pill">Đang ở: Tự động</span>
+            </div>
+          </div>
+          <div id="espTabNetMeta" class="muted" style="margin-bottom: 10px; font-size: 13px;">IP ESP32: --</div>
+          <div class="inline-actions" style="margin-bottom: 10px;">
+            <button id="btnEspAuto" type="button" class="btn btn-primary">Chế độ Tự động</button>
+            <button id="btnEspManual" type="button" class="btn btn-secondary">Chế độ Thủ công</button>
+          </div>
+          <div class="inline-actions">
+            <button id="btnEspRelay0" type="button" class="btn btn-secondary">Đèn: TẮT</button>
+            <button id="btnEspRelay1" type="button" class="btn btn-secondary">Quạt: TẮT</button>
+            <button id="btnEspRelay2" type="button" class="btn btn-secondary">Máy lạnh: TẮT</button>
+            <button id="btnEspTestBeep" type="button" class="btn btn-secondary">Kêu thử Buzzer</button>
+          </div>
+          <div id="espActionMsg" class="status-msg" style="margin-top: 8px;"></div>
+        </article>
+
+        <article class="panel debug-box" id="dbgRegSchedBox">
+          <div class="panel-header">
+            <h2>Giả Lập Chế Độ Đăng Ký Sinh Viên</h2>
+            <span id="dbgRegStatusBadge" class="meta-pill">Đang tắt</span>
+          </div>
+          <p class="muted" style="margin-top: 0; margin-bottom: 10px;">Thủ công và lịch hẹn tạo tại đây chỉ áp dụng trong Chế độ Debug theo đồng hồ giả lập, tự xóa khi tắt Debug.</p>
+          <div class="settings-row">
+            <div class="filter-field">
+              <label for="dbgRegManualMax">Tự tắt Thủ công sau khi bật - phút</label>
+              <input id="dbgRegManualMax" type="number" min="0" max="1440" step="1" value="30">
+            </div>
+            <div class="filter-field">
+              <label for="dbgRegManualIdle">Tự tắt sau lượt đăng ký cuối - phút</label>
+              <input id="dbgRegManualIdle" type="number" min="0" max="1440" step="1" value="5">
+            </div>
+            <div class="inline-actions" style="min-height: 36px;">
+              <button id="btnDbgRegManualToggle" type="button" class="btn btn-secondary">Mở Đăng ký Thủ công</button>
+              <span id="dbgRegManualMsg" class="status-msg"></span>
+            </div>
+          </div>
+
+          <hr class="panel-divider">
+
+          <h3 class="esp-subhead">Giả Lập Lịch Hẹn Theo Ngày Cụ Thể</h3>
+          <div class="form-grid-4">
+            <div class="filter-field">
+              <label for="dbgRegDate">Ngày</label>
+              <div class="dmy-wrap">
+                <input id="dbgRegDate" type="text" class="dmy-date-input" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+                <button type="button" class="dmy-cal-btn" data-target="dbgRegDate" aria-label="Chọn ngày">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+              </div>
+            </div>
+            <div class="filter-field">
+              <label for="dbgRegStart">Từ giờ</label>
+              <input id="dbgRegStart" type="time" value="08:00">
+            </div>
+            <div class="filter-field">
+              <label for="dbgRegEnd">Đến giờ</label>
+              <input id="dbgRegEnd" type="time" value="09:00">
+            </div>
+            <div class="filter-field">
+              <label for="dbgRegNote">Ghi chú</label>
+              <input id="dbgRegNote" type="text" placeholder="Ví dụ: Ca test lịch sử">
+            </div>
+          </div>
+          <div class="inline-actions" style="margin-top: 10px; margin-bottom: 12px;">
+            <button id="btnAddDbgRegSchedule" type="button" class="btn btn-primary btn-sm">Thêm lịch giả lập</button>
+            <button id="btnDelSelectedDbgRegSchedules" type="button" class="btn btn-danger-outline btn-sm" disabled>Xóa lịch đã chọn</button>
+            <span id="dbgRegSchedMsg" class="status-msg"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-center chk-col"><input id="chkDbgRegSelectAll" type="checkbox" aria-label="Chọn tất cả"></th>
+                  <th>Ngày</th>
+                  <th>Từ giờ</th>
+                  <th>Đến giờ</th>
+                  <th>Ghi chú</th>
+                  <th class="text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="dbgRegScheduleBody">
+                <tr><td colspan="6" class="empty-cell">Chưa có lịch giả lập nào.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 6: THÔNG TIN NGƯỜI QUẢN TRỊ -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="profile-top-grid">
+        <article class="panel prof-card">
+          <div class="panel-header">
+            <h2>Hồ Sơ Người Quản Trị</h2>
+          </div>
+          <div class="prof-avatar-center">
+            <div class="profile-avatar-circle">
+              <img id="profAvatarImg" class="hidden" alt="Ảnh đại diện">
+              <span id="profAvatarFallback" class="profile-avatar-fallback">A</span>
+            </div>
+          </div>
+          <div class="prof-avatar-btns">
+            <input id="profAvatarFile" type="file" accept="image/png,image/jpeg,image/bmp,image/webp" class="hidden">
+            <button id="btnProfChooseAvatar" type="button" class="btn btn-secondary prof-avatar-btn-grow">Chọn ảnh từ tệp...</button>
+            <button id="btnProfWebcamAvatar" type="button" class="btn btn-secondary prof-avatar-btn-grow">Chụp từ Webcam...</button>
+            <button id="btnProfClearAvatar" type="button" class="btn btn-danger-outline">Xóa ảnh</button>
+          </div>
+          <div id="profAvatarMsg" class="status-msg prof-status-center"></div>
+
+          <div class="prof-form-rows">
+            <div class="prof-form-row">
+              <label for="profUsername">Tên đăng nhập:</label>
+              <div class="prof-input-col">
+                <input id="profUsername" type="text" autocomplete="username">
+              </div>
+            </div>
+            <div class="prof-form-row">
+              <label for="profFullName">Họ và Tên:</label>
+              <div class="prof-input-col">
+                <input id="profFullName" type="text">
+              </div>
+            </div>
+            <div class="prof-form-row">
+              <span>Vai trò:</span>
+              <strong id="profRoleLabel">--</strong>
+            </div>
+            <div class="prof-form-row">
+              <span>Lớp phụ trách:</span>
+              <strong id="profClassScope">--</strong>
+            </div>
+            <div class="prof-form-row">
+              <span>Ngày tạo:</span>
+              <span id="profCreatedAt" class="muted">--</span>
+            </div>
+            <div class="prof-form-row">
+              <span>Đăng nhập cuối:</span>
+              <span id="profLastLogin" class="muted">--</span>
+            </div>
+          </div>
+
+          <div class="prof-card-footer">
+            <div id="profProfileMsg" class="status-msg prof-status-center"></div>
+            <button id="btnSaveProfile" type="button" class="btn btn-primary prof-submit-btn">Lưu thông tin cá nhân</button>
+          </div>
+        </article>
+
+        <article class="panel prof-card">
+          <div class="panel-header">
+            <h2>Đổi Mật Khẩu Cá Nhân</h2>
+          </div>
+          <div class="prof-form-rows">
+            <div class="prof-form-row">
+              <label for="profOldPwd">Mật khẩu hiện tại:</label>
+              <div class="prof-input-col">
+                <input id="profOldPwd" type="password" placeholder="Nhập mật khẩu đang sử dụng" autocomplete="current-password">
+              </div>
+            </div>
+            <div class="prof-form-row">
+              <label for="profNewPwd">Mật khẩu mới:</label>
+              <div class="prof-input-col">
+                <input id="profNewPwd" type="password" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="prof-form-row">
+              <label for="profConfirmPwd">Xác nhận mật khẩu:</label>
+              <div class="prof-input-col">
+                <input id="profConfirmPwd" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+              </div>
+            </div>
+          </div>
+          <div class="prof-show-pwd-row">
+            <label class="checkbox-inline">
+              <input id="chkProfShowPwd" type="checkbox">
+              <span>Hiện mật khẩu</span>
+            </label>
+          </div>
+          <div class="prof-card-footer">
+            <div id="profPwdMsg" class="status-msg prof-status-center"></div>
+            <button id="btnUpdateProfilePwd" type="button" class="btn btn-primary prof-submit-btn">Cập nhật mật khẩu</button>
+          </div>
+        </article>
+      </div>
+
+      <article id="profTeacherAssignBox" class="panel hidden" style="margin-top: 14px;">
+        <div class="panel-header">
+          <h2>Phân Công Lớp Giảng Dạy Cho Giáo Viên</h2>
+        </div>
+        <p class="muted" style="margin: 0 0 10px;">Chọn một giáo viên trong danh sách dưới đây để phân công lớp giảng dạy.</p>
+        <div class="inline-actions" style="margin-bottom: 12px;">
+          <button id="btnMgrAssignClasses" type="button" class="btn btn-primary btn-sm" disabled>Phân công lớp</button>
+          <button id="btnMgrRefreshTeachers" type="button" class="btn btn-secondary btn-sm">Làm mới</button>
+          <span id="profTeachersMsg" class="status-msg"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center">ID</th>
+                <th>Tên đăng nhập</th>
+                <th>Họ và Tên</th>
+                <th>Lớp đang phụ trách</th>
+              </tr>
+            </thead>
+            <tbody id="profTeachersBody">
+              <tr><td colspan="4" class="empty-cell">Đang tải danh sách giáo viên...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="profAdminMgmtBox" class="panel hidden" style="margin-top: 14px;">
+        <div class="panel-header">
+          <h2>Danh Sách Tài Khoản Quản Trị Hệ Thống</h2>
+          <button id="btnAdminRefreshUsers" type="button" class="btn btn-secondary btn-sm">Làm mới</button>
+        </div>
+        <div class="inline-actions" style="margin-bottom: 12px;">
+          <button id="btnAdminAddUser" type="button" class="btn btn-primary btn-sm">Thêm tài khoản</button>
+          <button id="btnAdminAssignClasses" type="button" class="btn btn-secondary btn-sm" disabled>Phân công lớp</button>
+          <button id="btnAdminRenameUser" type="button" class="btn btn-secondary btn-sm" disabled>Đổi tên đăng nhập</button>
+          <button id="btnAdminToggleActive" type="button" class="btn btn-secondary btn-sm" disabled>Khóa / Mở khóa</button>
+          <button id="btnAdminResetPwd" type="button" class="btn btn-secondary btn-sm" disabled>Đặt lại mật khẩu</button>
+          <button id="btnAdminDeleteUser" type="button" class="btn btn-danger-outline btn-sm" disabled>Xóa tài khoản</button>
+          <span id="profUsersMsg" class="status-msg"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center chk-col"><input id="chkAdminUsersSelectAll" type="checkbox" aria-label="Chọn tất cả"></th>
+                <th class="text-center">ID</th>
+                <th>Tên đăng nhập</th>
+                <th>Họ và Tên</th>
+                <th class="text-center">Vai trò</th>
+                <th>Lớp phụ trách</th>
+                <th class="text-center">Trạng thái</th>
+                <th class="text-center">Đăng nhập cuối</th>
+              </tr>
+            </thead>
+            <tbody id="profAdminUsersBody">
+              <tr><td colspan="8" class="empty-cell">Đang tải danh sách tài khoản...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="panel-divider">
+        <div class="panel-header">
+          <h2>Nhật Ký Kiểm Toán Hành Vi</h2>
+          <button id="btnAdminRefreshAudit" type="button" class="btn btn-secondary btn-sm">Làm mới nhật ký</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center">Thời gian</th>
+                <th class="text-center">Tài khoản</th>
+                <th class="text-center">Hành động</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="profAuditLogsBody">
+              <tr><td colspan="4" class="empty-cell">Đang tải nhật ký quản trị...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="profModalBackdrop" class="sc-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="profAddUserCard" class="sc-modal-card hidden">
+      <div class="sc-modal-header">
+        <h3>Thêm Tài Khoản Quản Trị Mới</h3>
+      </div>
+      <div class="sc-modal-body prof-modal-stack">
+        <div class="filter-field">
+          <label for="addUsrUsername">Tên đăng nhập</label>
+          <input id="addUsrUsername" type="text" placeholder="Ví dụ: giaovien_a">
+        </div>
+        <div class="filter-field">
+          <label for="addUsrFullName">Họ và Tên</label>
+          <input id="addUsrFullName" type="text" placeholder="Ví dụ: Nguyễn Văn A">
+        </div>
+        <div class="filter-field">
+          <label for="addUsrRole">Vai trò</label>
+          <select id="addUsrRole">
+            <option value="manager">Giáo vụ</option>
+            <option value="teacher">Giáo viên</option>
+            <option value="technician">Kỹ thuật viên</option>
+            <option value="super_admin">Quản trị viên cấp cao</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="addUsrPwd">Mật khẩu</label>
+          <input id="addUsrPwd" type="password" placeholder="Tối thiểu 6 ký tự">
+        </div>
+        <div class="filter-field">
+          <label for="addUsrConfirm">Xác nhận mật khẩu</label>
+          <input id="addUsrConfirm" type="password" placeholder="Nhập lại mật khẩu">
+        </div>
+        <span id="profAddUserMsg" class="status-msg"></span>
+      </div>
+      <div class="sc-modal-footer">
+        <button id="btnAddUsrCancel" type="button" class="btn btn-secondary btn-sm">Hủy</button>
+        <button id="btnAddUsrSubmit" type="button" class="btn btn-primary btn-sm">Tạo tài khoản</button>
+      </div>
+    </div>
+
+    <div id="profAssignClassesCard" class="sc-modal-card hidden">
+      <div class="sc-modal-header">
+        <h3>Phân Công Lớp Giảng Dạy</h3>
+      </div>
+      <div class="sc-modal-body prof-modal-stack">
+        <div id="profAssignTargetLabel" class="muted"></div>
+        <div id="profAssignClassList" class="prof-class-checklist"></div>
+        <span id="profAssignMsg" class="status-msg"></span>
+      </div>
+      <div class="sc-modal-footer">
+        <button id="btnAssignCancel" type="button" class="btn btn-secondary btn-sm">Hủy</button>
+        <button id="btnAssignSubmit" type="button" class="btn btn-primary btn-sm">Lưu phân công</button>
+      </div>
+    </div>
+
+    <div id="profPromptCard" class="sc-modal-card hidden">
+      <div class="sc-modal-header">
+        <h3 id="profPromptTitle">Cập nhật</h3>
+      </div>
+      <div class="sc-modal-body prof-modal-stack">
+        <div id="profPromptDesc" class="muted"></div>
+        <div class="filter-field">
+          <label id="profPromptLabel" for="profPromptInput">Giá trị</label>
+          <input id="profPromptInput" type="text">
+        </div>
+        <div id="profPromptConfirmWrap" class="filter-field hidden">
+          <label for="profPromptConfirmInput">Xác nhận mật khẩu mới</label>
+          <input id="profPromptConfirmInput" type="password">
+        </div>
+        <span id="profPromptMsg" class="status-msg"></span>
+      </div>
+      <div class="sc-modal-footer">
+        <button id="btnProfPromptCancel" type="button" class="btn btn-secondary btn-sm">Hủy</button>
+        <button id="btnProfPromptSubmit" type="button" class="btn btn-primary btn-sm">Xác nhận</button>
+      </div>
+    </div>
+
+    <div id="stuManageClassesCard" class="sc-modal-card hidden" style="max-width: 520px;">
+      <div class="sc-modal-header">
+        <h3>Quản Lý Danh Mục Lớp Học</h3>
+      </div>
+      <div class="sc-modal-body prof-modal-stack">
+        <div class="table-wrap" style="max-height: 220px;">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center">ID</th>
+                <th>Tên lớp</th>
+                <th class="text-center">Số sinh viên</th>
+              </tr>
+            </thead>
+            <tbody id="stuClassesTableBody">
+              <tr><td colspan="3" class="empty-cell">Chưa có lớp học nào.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="filter-bar" style="margin-bottom: 0;">
+          <div class="filter-field flex-grow">
+            <label for="stuNewClassInput">Thêm lớp học mới:</label>
+            <input id="stuNewClassInput" type="text" placeholder="Ví dụ: D22CQCN01 hoặc 10A1">
+          </div>
+          <div class="filter-actions">
+            <button id="btnStuAddClass" type="button" class="btn btn-primary btn-sm">Thêm lớp</button>
+          </div>
+        </div>
+        <span id="stuClassModalMsg" class="status-msg"></span>
+      </div>
+      <div class="sc-modal-footer">
+        <button id="btnStuDelClass" type="button" class="btn btn-danger-outline btn-sm" disabled>Xóa lớp đã chọn</button>
+        <button id="btnStuCloseClassModal" type="button" class="btn btn-secondary btn-sm">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dmyCalendarPopup" class="dmy-cal-popup hidden" role="dialog" aria-label="Chọn ngày"></div>
+  <script src="/static/app.js?v={{ asset_v }}"></script>
+</body>
+</html>

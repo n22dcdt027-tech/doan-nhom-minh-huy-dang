@@ -1,0 +1,46 @@
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ===== Môi trường ảo =====
+.venv/
+venv/
+env/
+
+# ===== Bản build / phát hành =====
+dist/
+build/
+*.exe
+*.spec.bak
+
+# ===== Dữ liệu cục bộ (chứa thông tin sinh viên, KHÔNG đưa lên Git) =====
+data/
+uploads/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# ===== IDE / hệ điều hành =====
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Tệp nén, tệp tạm =====
+*.rar
+*.zip
+*.log
+*.tmp
+
+# ===== Công cụ của trợ lý AI / phụ thuộc Node =====
+.dsh*
+node_modules/
+bao-cao/node_modules/
