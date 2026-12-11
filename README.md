@@ -291,17 +291,3 @@ Các thư viện bên thứ ba giữ nguyên bản quyền của chúng. Chi ti�
 | Tệp | Nội dung |
 |---|---|
 | `docs/BOM_ESP32_devkit_SHT31_3Relay.xlsx` | Danh mục linh kiện của bo mạch, 13 dòng |
-
-## Ghi chú về thư mục phần cứng
-
-Thư mục `hardware/ESP32_devkit_SHT31_3Relay/` giữ tên tệp do bên thiết kế mạch đặt. Tệp sơ đồ nguyên lý có
-tên `ESP32 control Led. (3).SchDoc`. Ký tự `~` trong tên cũ đã được bỏ và chuỗi tham chiếu trong
-`.PrjPcb` được sửa theo, nên Altium vẫn mở đúng tệp.
-
-Tệp `Project Outputs for ESP32_devkit_SHT31_3Relay/Design Rule Check - ESP32_devkit_SHT31_3Relay.html` là
-báo cáo DRC gốc, dùng làm minh chứng cho bảng 3.7 trong báo cáo: 0 cảnh báo và 0 vi phạm nhóm quy tắc điện
-(khoảng cách, chập mạch, mạng chưa đi dây, bề rộng dây, kích thước lỗ). 130 vi phạm còn lại thuộc nhóm lụa
-in (126 silk-to-solder-mask, 4 silk-to-silk) và không ảnh hưởng chức năng điện.
-
-Bộ thư viện Altium của bên thiết kế không được kèm theo. Muốn mở lại sơ đồ, cài thêm thư viện tương ứng
-hoặc mở trực tiếp các tệp `.SchDoc` và `.PcbDoc` có sẵn.
