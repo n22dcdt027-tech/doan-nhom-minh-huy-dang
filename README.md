@@ -288,6 +288,27 @@ Các thư viện bên thứ ba giữ nguyên bản quyền của chúng. Chi ti�
 
 ## Danh mục linh kiện
 
-| Tệp | Nội dung |
-|---|---|
-| `docs/BOM_ESP32_devkit_SHT31_3Relay.xlsx` | Danh mục linh kiện của bo mạch, 13 dòng |
+Bảng dưới liệt kê linh kiện trên bo mạch theo ký hiệu mạch đã lắp. Tệp BOM xuất từ Altium nằm ở
+`docs/BOM_ESP32_devkit_SHT31_3Relay.xlsx`.
+
+| Nhóm | Ký hiệu | Linh kiện | Thông số | Chức năng | SL |
+|---|---|---|---|---|---|
+| Xử lý trung tâm | U1 | ESP32 DevKit V1 | ESP32-WROOM-32, Wi-Fi 2,4 GHz | Chạy firmware, đọc cảm biến, điều khiển relay và còi, phục vụ HTTP API nội bộ | 1 |
+| Nguồn | PS1 | Module LM2596 | Hạ áp 12 V xuống 5 V, dòng ra định mức 2 A | Cấp 5 V cho ESP32 và hai module cảm biến | 1 |
+| Nguồn | C1 | Tụ hóa | 100 µF / 16 V | Lọc nhiễu đầu vào nguồn 12 V | 1 |
+| Cảm biến | U2 | Module SHT31 | I2C địa chỉ 0x44, đo nhiệt độ và độ ẩm | Cung cấp số liệu nhiệt độ, độ ẩm cho logic điều khiển quạt và máy lạnh | 1 |
+| Cảm biến | U3 | Module BH1750 | I2C địa chỉ 0x23, đo cường độ sáng | Cung cấp số liệu lux cho ngưỡng bật tắt đèn | 1 |
+| Kết nối cảm biến | J1, J2 | Jumper 4 chân | 3V3, GND, SCL, SDA | Cho phép tháo hoặc thay module cảm biến | 2 |
+| Điều khiển tải | RL1, RL2, RL3 | Relay Songle SRD-12VDC-SL-C | SPDT, tiếp điểm 10 A, cuộn 12 V | Đóng cắt đèn, quạt, máy lạnh | 3 |
+| Điều khiển tải | Q1, Q2, Q3, Q4 | Transistor C1815 | NPN, 600 mW, chân ECB | Khuếch đại dòng từ chân GPIO: ba transistor cho ba kênh relay, một cho còi | 4 |
+| Điều khiển tải | R2, R5, R7, R10 | Điện trở | 360 Ω | Hạn dòng cực base của C1815 | 4 |
+| Điều khiển tải | R1, R3, R4, R6, R8, R9, R11 | Điện trở | 10 kΩ | Bốn điện trở kéo cực base xuống đất; ba điện trở hạn dòng cho LED chỉ thị | 7 |
+| Bảo vệ | D1, D2, D3 | Diode 1N4007 | 1 A, 1 000 V | Dập xung cảm ứng khi cuộn relay ngắt | 3 |
+| Chỉ thị | LED1, LED2, LED3 | LED 3 mm | Đỏ hoặc xanh | Báo trạng thái đóng cắt của từng kênh relay | 3 |
+| Còi | LS1 | Buzzer 2 chân | 5 V, mức kích hoạt cao | Kêu khi điểm danh hoặc cảnh báo người lạ | 1 |
+| Đầu ra tải | HD2, HD3, HD4 | Header 3 chân | Bố trí chân COM, NO, NC | Đưa tiếp điểm relay ra ngoài để đấu tải | 3 |
+| Dự phòng | HD5 | Header 2 chân | 2 chân | Chờ đấu thêm tải hoặc nguồn phụ | 1 |
+
+Hai module cảm biến lắp ngoài qua jumper nên không có trong BOM xuất từ Altium. Số lượng trở trong
+BOM ghi 1 kΩ cho cả bốn vị trí base và ba vị trí LED; bo thực tế hàn 360 Ω cho bốn vị trí base và
+10 kΩ cho ba vị trí LED. BOM cũng ghi relay loại 5 V trong phần mô tả, trong khi cuộn thực tế là 12 V.
