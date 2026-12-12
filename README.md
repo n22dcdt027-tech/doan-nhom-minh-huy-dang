@@ -218,7 +218,7 @@ Tệp số liệu, giữ nguyên bản gốc:
 
 Chạy trên máy trạm Windows, Python 3.13.7, dùng model SCRFD 500M, ArcFace MNet và YOLOv8n có sẵn trong kho.
 
-Bộ ảnh khuôn mặt gồm bốn người quen và một người lạ, 40 ảnh gallery, 49 ảnh probe thật và 28 ảnh probe lạ. Rank-1 đúng 49/49. FAR bằng 0 ở mọi ngưỡng từ 0,30 đến 0,90. FRR tại ngưỡng mặc định 0,55 là 24,5 phần trăm; hạ xuống 0,40 còn 10,2 phần trăm. Thời gian trích embedding trung bình 40,24 ms.
+Bộ ảnh khuôn mặt gồm bốn người quen và một người lạ, 40 ảnh gallery, 49 ảnh probe thật và 28 ảnh probe lạ. Rank-1 đúng 49/49. FAR bằng 0 ở mọi ngưỡng từ 0,30 đến 0,90. FRR tại ngưỡng 0,55 khoảng 25 phần trăm; hạ xuống 0,40 còn 10,2 phần trăm. Thời gian trích embedding trung bình 40,24 ms.
 
 YOLOv8n ở imgsz 1280 đạt 5,76 FPS, trung bình 173,7 ms một frame và p95 268,5 ms. Pipeline SCRFD và ArcFace đạt 17,9 FPS. Trên 15 ảnh COCO có nhãn, phép đếm người cho MAE 4,07, RMSE 5,27 và 40 phần trăm ảnh có sai số không quá 2 người. Lần chạy lặp 3 phút không phát sinh lỗi, FPS dao động 5,19 phần trăm, RAM giảm từ 557,8 MB xuống 538,7 MB.
 

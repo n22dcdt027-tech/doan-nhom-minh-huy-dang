@@ -49,7 +49,7 @@ Bảy nhóm A đến G đều đạt. Thời gian phản hồi HTTP qua IP trung
 
 ### Độ chính xác nhận diện, 12/12/2026
 
-Bộ thử gồm 4 người quen và 1 người lạ, 40 ảnh gallery, 49 ảnh probe thật và 28 ảnh probe lạ. Rank-1 đúng 49/49. FAR bằng 0 ở mọi ngưỡng từ 0,30 đến 0,90. FRR tại ngưỡng mặc định 0,55 là 24,5 phần trăm; tại ngưỡng 0,40 còn 10,2 phần trăm. Thời gian trích embedding trung bình 40,24 ms.
+Bộ thử gồm 4 người quen và 1 người lạ, 40 ảnh gallery, 49 ảnh probe thật và 28 ảnh probe lạ. Rank-1 đúng 49/49. FAR bằng 0 ở mọi ngưỡng từ 0,30 đến 0,90. FRR tại ngưỡng 0,55 khoảng 25 phần trăm; tại ngưỡng 0,40 còn 10,2 phần trăm. Thời gian trích embedding trung bình 40,24 ms.
 
 Chi tiết ở `tests/results/face_accuracy_20261212_125703.md` và bảng đầy đủ trong tệp CSV cùng tên.
 
