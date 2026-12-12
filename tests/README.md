@@ -29,6 +29,18 @@ Script tải hai bộ:
 
 Có thể trỏ `--data` hoặc `--images` sang thư mục khác nếu nhóm có bộ ảnh lớp học riêng. Với bài đếm người, tệp nhãn có dạng `{"tên_ảnh.jpg": số_người_thật}`.
 
+## Nguồn ảnh và giấy phép
+
+Kho không phân phối lại ảnh. Script `fetch_test_data.py` tải ảnh về máy người dùng, còn kho chỉ lưu nhãn và đường dẫn.
+
+| Bộ ảnh | Giấy phép | Nguồn | Trong kho |
+|---|---|---|---|
+| 5-celebrity-faces-dataset | Repo không khai báo giấy phép; ảnh được thu thập từ nhiều trang web | https://github.com/udacity/CN-Face-Recognition | Không có ảnh |
+| COCO val2017 | Phần annotations theo CC BY 4.0; từng ảnh giữ giấy phép Flickr riêng | https://cocodataset.org/#termsofuse | Không có ảnh, chỉ có nhãn và đường dẫn |
+| Ảnh lớp học Wikimedia Commons | CC BY, CC BY-SA hoặc public domain theo từng tệp | https://commons.wikimedia.org | Không có ảnh, không dùng trong kết quả đã công bố |
+
+Khi dùng lại ảnh từ các nguồn này cho mục đích khác, cần kiểm tra giấy phép của từng ảnh và ghi công tác giả. Giấy phép của annotations COCO không áp dụng cho ảnh gốc.
+
 ## Kết quả đã chạy
 
 ### Kiểm thử phần cứng, 11/12/2026

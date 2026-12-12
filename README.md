@@ -230,7 +230,7 @@ Tệp kết quả:
 - `tests/results/perf_headcount_20261212_130505.md`: FPS, sai số từng ảnh và độ ổn định.
 - `tests/results/perf_headcount_20261212_130505.json`: số liệu thô.
 
-Hướng dẫn chạy lại và nguồn dữ liệu nằm ở `tests/README.md`.
+Hướng dẫn chạy lại, nguồn ảnh và giấy phép nằm ở `tests/README.md`.
 
 ## Cấu trúc thư mục
 
