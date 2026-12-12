@@ -278,7 +278,7 @@ bản sao thứ hai trong `assets/`.
 
 - Vi điều khiển: ESP32 DevKit V1 (ESP32-WROOM-32), nạp bằng Arduino IDE hoặc PlatformIO.
 - Cảm biến: SHT31 ở địa chỉ I2C `0x44` đo nhiệt độ và độ ẩm; BH1750 ở địa chỉ `0x23` đo cường độ sáng.
-- Nguồn: module LM2596 hạ áp, tụ lọc 100 µF/16 V, diode 1N4007 bảo vệ.
+- Nguồn vào 12 V qua terminal 2 chân HD2. Module LM2596 hạ xuống 5 V cấp cho ESP32 và còi; ổn áp trên DevKit tạo 3,3 V cho cảm biến. Tụ lọc 100 µF/16 V và diode 1N4007 bảo vệ nguồn.
 - Relay: ba kênh SPDT 10 A loại 12 V. Mỗi kênh có transistor C1815, điện trở cực base 360 Ω, điện trở kéo
   xuống 10 kΩ, diode dập xung 1N4007 và LED chỉ thị.
 - Còi: buzzer hai chân 5 V, điều khiển qua transistor C1815, mức kích hoạt cao.
@@ -318,7 +318,7 @@ Bảng dưới liệt kê linh kiện trên bo mạch theo ký hiệu mạch đ�
 | Nhóm | Ký hiệu | Linh kiện | Thông số | Chức năng | SL |
 |---|---|---|---|---|---|
 | Xử lý trung tâm | U1 | ESP32 DevKit V1 | ESP32-WROOM-32, Wi-Fi 2,4 GHz | Chạy firmware, đọc cảm biến, điều khiển relay và còi, phục vụ HTTP API nội bộ | 1 |
-| Nguồn | PS1 | Module LM2596 | Hạ áp 12 V xuống 5 V, dòng ra định mức 2 A | Cấp 5 V cho ESP32 và hai module cảm biến | 1 |
+| Nguồn | PS1 | Module LM2596 | Hạ áp 12 V xuống 5 V, dòng ra định mức 2 A | Cấp 5 V cho ESP32 và còi; cảm biến lấy 3,3 V từ DevKit | 1 |
 | Nguồn | C1 | Tụ hóa | 100 µF / 16 V | Lọc nhiễu đầu vào nguồn 12 V | 1 |
 | Cảm biến | U2 | Module SHT31 | I2C địa chỉ 0x44, đo nhiệt độ và độ ẩm | Cung cấp số liệu nhiệt độ, độ ẩm cho logic điều khiển quạt và máy lạnh | 1 |
 | Cảm biến | U3 | Module BH1750 | I2C địa chỉ 0x23, đo cường độ sáng | Cung cấp số liệu lux cho ngưỡng bật tắt đèn | 1 |
@@ -330,8 +330,8 @@ Bảng dưới liệt kê linh kiện trên bo mạch theo ký hiệu mạch đ�
 | Bảo vệ | D1, D2, D3 | Diode 1N4007 | 1 A, 1 000 V | Dập xung cảm ứng khi cuộn relay ngắt | 3 |
 | Chỉ thị | LED1, LED2, LED3 | LED 3 mm | Đỏ hoặc xanh | Báo trạng thái đóng cắt của từng kênh relay | 3 |
 | Còi | LS1 | Buzzer 2 chân | 5 V, mức kích hoạt cao | Kêu khi điểm danh hoặc cảnh báo người lạ | 1 |
-| Đầu ra tải | HD2, HD3, HD4 | Header 3 chân | Bố trí chân COM, NO, NC | Đưa tiếp điểm relay ra ngoài để đấu tải | 3 |
-| Dự phòng | HD5 | Header 2 chân | 2 chân | Chờ đấu thêm tải hoặc nguồn phụ | 1 |
+| Nguồn vào | HD2 | Terminal 2 chân | 12 V và GND | Nhận nguồn 12 V cho bo | 1 |
+| Đầu ra tải | HD1, HD3, HD4 | Header 3 chân | Bố trí chân COM, NO, NC | Đưa tiếp điểm relay ra ngoài để đấu tải | 3 |
 
 Hai module cảm biến lắp ngoài qua jumper nên không có trong BOM xuất từ Altium. Bo thực tế hàn
 360 Ω cho bốn vị trí base và 10 kΩ cho ba vị trí LED; các giá trị này khớp với mạch đã lắp.

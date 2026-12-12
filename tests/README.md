@@ -62,6 +62,6 @@ Chi tiết ở `tests/results/perf_headcount_20261212_130505.md`.
 ## Lưu ý khi đọc kết quả
 
 - Số đo phụ thuộc cấu hình máy và phiên bản thư viện. Khi chạy lại, ghi kèm tên máy và phiên bản Python.
-- Bộ ảnh khuôn mặt là ảnh công khai của người nổi tiếng, không phải sinh viên trong lớp. Kết quả dùng để kiểm tra ngưỡng, chưa thay thế phép đo trên ảnh lớp học thật.
+- Bộ ảnh khuôn mặt là ảnh công khai của người nổi tiếng, không phải sinh viên trong lớp. Kết quả dùng để kiểm tra ngưỡng và so sánh các mức ngưỡng.
 - Model đếm người huấn luyện trên SCUT-HEAD nên sai số cao khi chạy ảnh COCO ngoài miền. Con số MAE 4,07 chỉ dùng tham chiếu.
 - Bài đo nhận diện giữ một người làm người lạ để đo FAR. Nếu muốn đo trên danh bạ lớn hơn, thay thư mục `tests/data/faces` bằng bộ ảnh có nhiều người hơn.
