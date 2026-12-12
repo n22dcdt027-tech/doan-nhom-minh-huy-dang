@@ -17,7 +17,7 @@ mại hay vận hành thực tế.
 
 ## 2. Thành phần bên thứ ba
 
-Các thành phần dưới đây thuộc bản quyền của tác giả gốc và giữ nguyên điều khoản giấy phép của họ.
+Các thành phần sau thuộc bản quyền của tác giả gốc và giữ nguyên điều khoản giấy phép của họ.
 
 | Thành phần | Vai trò trong đồ án | Ghi chú bản quyền |
 |---|---|---|

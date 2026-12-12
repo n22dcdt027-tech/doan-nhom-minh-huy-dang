@@ -1,0 +1,152 @@
+{
+  "model": "models/yolov8n_scuthead.pt",
+  "conf": 0.25,
+  "imgsz": 1280,
+  "yolo_fps": {
+    "frames": 60,
+    "mean_ms": 173.7,
+    "median_ms": 129.46,
+    "p95_ms": 268.46,
+    "fps": 5.76
+  },
+  "face_fps": {
+    "frames": 60,
+    "detect_ms_mean": 19.96,
+    "embed_ms_mean": 35.9,
+    "pipeline_ms_mean": 55.85,
+    "pipeline_fps": 17.9
+  },
+  "headcount": {
+    "images": 15,
+    "mae": 4.07,
+    "rmse": 5.27,
+    "exact_pct": 6.7,
+    "within1_pct": 13.3,
+    "within2_pct": 40.0,
+    "rows": [
+      {
+        "image": "coco_000000031817.jpg",
+        "true": 5,
+        "pred": 1,
+        "error": -4
+      },
+      {
+        "image": "coco_000000067213.jpg",
+        "true": 8,
+        "pred": 15,
+        "error": 7
+      },
+      {
+        "image": "coco_000000069213.jpg",
+        "true": 7,
+        "pred": 3,
+        "error": -4
+      },
+      {
+        "image": "coco_000000146667.jpg",
+        "true": 12,
+        "pred": 25,
+        "error": 13
+      },
+      {
+        "image": "coco_000000165681.jpg",
+        "true": 11,
+        "pred": 13,
+        "error": 2
+      },
+      {
+        "image": "coco_000000169996.jpg",
+        "true": 5,
+        "pred": 3,
+        "error": -2
+      },
+      {
+        "image": "coco_000000248334.jpg",
+        "true": 9,
+        "pred": 7,
+        "error": -2
+      },
+      {
+        "image": "coco_000000266400.jpg",
+        "true": 2,
+        "pred": 3,
+        "error": 1
+      },
+      {
+        "image": "coco_000000291634.jpg",
+        "true": 10,
+        "pred": 8,
+        "error": -2
+      },
+      {
+        "image": "coco_000000292456.jpg",
+        "true": 3,
+        "pred": 3,
+        "error": 0
+      },
+      {
+        "image": "coco_000000301376.jpg",
+        "true": 4,
+        "pred": 8,
+        "error": 4
+      },
+      {
+        "image": "coco_000000309391.jpg",
+        "true": 13,
+        "pred": 3,
+        "error": -10
+      },
+      {
+        "image": "coco_000000395180.jpg",
+        "true": 6,
+        "pred": 3,
+        "error": -3
+      },
+      {
+        "image": "coco_000000480985.jpg",
+        "true": 8,
+        "pred": 5,
+        "error": -3
+      },
+      {
+        "image": "coco_000000554002.jpg",
+        "true": 10,
+        "pred": 6,
+        "error": -4
+      }
+    ]
+  },
+  "long_run": {
+    "minutes": 3.0,
+    "errors": 0,
+    "fps_min": 5.97,
+    "fps_mean": 6.4,
+    "fps_max": 6.78,
+    "fps_cv_pct": 5.19,
+    "rss_start_mb": 557.8,
+    "rss_end_mb": 538.7,
+    "per_minute": [
+      {
+        "minute": 1,
+        "frames": 387,
+        "fps": 6.44,
+        "mean_ms": 155.22,
+        "rss_mb": 546.8
+      },
+      {
+        "minute": 2,
+        "frames": 359,
+        "fps": 5.97,
+        "mean_ms": 167.63,
+        "rss_mb": 544.3
+      },
+      {
+        "minute": 3,
+        "frames": 406,
+        "fps": 6.78,
+        "mean_ms": 147.42,
+        "rss_mb": 538.7
+      }
+    ]
+  }
+}

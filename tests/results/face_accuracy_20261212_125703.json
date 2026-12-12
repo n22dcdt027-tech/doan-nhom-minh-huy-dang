@@ -1,0 +1,308 @@
+{
+  "data": "D:\\doan-nhom-minh-huy-dang\\tests\\data\\faces",
+  "gallery_identities": [
+    "ben_afflek",
+    "elton_john",
+    "jerry_seinfeld",
+    "madonna"
+  ],
+  "unknown_identity": "mindy_kaling",
+  "gallery_images": 40,
+  "genuine_probes": 49,
+  "impostor_probes": 28,
+  "rank1_correct": 49,
+  "rank1_accuracy": 1.0,
+  "embed_latency_ms_mean": 40.24,
+  "embed_latency_ms_median": 38.08,
+  "elapsed_s": 4.67,
+  "suggested_threshold": {
+    "threshold": 0.3,
+    "TP": 48,
+    "FP": 0,
+    "FN": 1,
+    "FRR": 0.0204,
+    "FAR": 0.0,
+    "accuracy": 0.987
+  },
+  "sweep": [
+    {
+      "threshold": 0.3,
+      "TP": 48,
+      "FP": 0,
+      "FN": 1,
+      "FRR": 0.0204,
+      "FAR": 0.0,
+      "accuracy": 0.987
+    },
+    {
+      "threshold": 0.32,
+      "TP": 48,
+      "FP": 0,
+      "FN": 1,
+      "FRR": 0.0204,
+      "FAR": 0.0,
+      "accuracy": 0.987
+    },
+    {
+      "threshold": 0.34,
+      "TP": 46,
+      "FP": 0,
+      "FN": 3,
+      "FRR": 0.0612,
+      "FAR": 0.0,
+      "accuracy": 0.961
+    },
+    {
+      "threshold": 0.36,
+      "TP": 45,
+      "FP": 0,
+      "FN": 4,
+      "FRR": 0.0816,
+      "FAR": 0.0,
+      "accuracy": 0.9481
+    },
+    {
+      "threshold": 0.38,
+      "TP": 44,
+      "FP": 0,
+      "FN": 5,
+      "FRR": 0.102,
+      "FAR": 0.0,
+      "accuracy": 0.9351
+    },
+    {
+      "threshold": 0.4,
+      "TP": 44,
+      "FP": 0,
+      "FN": 5,
+      "FRR": 0.102,
+      "FAR": 0.0,
+      "accuracy": 0.9351
+    },
+    {
+      "threshold": 0.42,
+      "TP": 42,
+      "FP": 0,
+      "FN": 7,
+      "FRR": 0.1429,
+      "FAR": 0.0,
+      "accuracy": 0.9091
+    },
+    {
+      "threshold": 0.44,
+      "TP": 41,
+      "FP": 0,
+      "FN": 8,
+      "FRR": 0.1633,
+      "FAR": 0.0,
+      "accuracy": 0.8961
+    },
+    {
+      "threshold": 0.46,
+      "TP": 40,
+      "FP": 0,
+      "FN": 9,
+      "FRR": 0.1837,
+      "FAR": 0.0,
+      "accuracy": 0.8831
+    },
+    {
+      "threshold": 0.48,
+      "TP": 40,
+      "FP": 0,
+      "FN": 9,
+      "FRR": 0.1837,
+      "FAR": 0.0,
+      "accuracy": 0.8831
+    },
+    {
+      "threshold": 0.5,
+      "TP": 39,
+      "FP": 0,
+      "FN": 10,
+      "FRR": 0.2041,
+      "FAR": 0.0,
+      "accuracy": 0.8701
+    },
+    {
+      "threshold": 0.52,
+      "TP": 38,
+      "FP": 0,
+      "FN": 11,
+      "FRR": 0.2245,
+      "FAR": 0.0,
+      "accuracy": 0.8571
+    },
+    {
+      "threshold": 0.54,
+      "TP": 37,
+      "FP": 0,
+      "FN": 12,
+      "FRR": 0.2449,
+      "FAR": 0.0,
+      "accuracy": 0.8442
+    },
+    {
+      "threshold": 0.56,
+      "TP": 36,
+      "FP": 0,
+      "FN": 13,
+      "FRR": 0.2653,
+      "FAR": 0.0,
+      "accuracy": 0.8312
+    },
+    {
+      "threshold": 0.58,
+      "TP": 34,
+      "FP": 0,
+      "FN": 15,
+      "FRR": 0.3061,
+      "FAR": 0.0,
+      "accuracy": 0.8052
+    },
+    {
+      "threshold": 0.6,
+      "TP": 31,
+      "FP": 0,
+      "FN": 18,
+      "FRR": 0.3673,
+      "FAR": 0.0,
+      "accuracy": 0.7662
+    },
+    {
+      "threshold": 0.62,
+      "TP": 29,
+      "FP": 0,
+      "FN": 20,
+      "FRR": 0.4082,
+      "FAR": 0.0,
+      "accuracy": 0.7403
+    },
+    {
+      "threshold": 0.64,
+      "TP": 26,
+      "FP": 0,
+      "FN": 23,
+      "FRR": 0.4694,
+      "FAR": 0.0,
+      "accuracy": 0.7013
+    },
+    {
+      "threshold": 0.66,
+      "TP": 26,
+      "FP": 0,
+      "FN": 23,
+      "FRR": 0.4694,
+      "FAR": 0.0,
+      "accuracy": 0.7013
+    },
+    {
+      "threshold": 0.68,
+      "TP": 19,
+      "FP": 0,
+      "FN": 30,
+      "FRR": 0.6122,
+      "FAR": 0.0,
+      "accuracy": 0.6104
+    },
+    {
+      "threshold": 0.7,
+      "TP": 17,
+      "FP": 0,
+      "FN": 32,
+      "FRR": 0.6531,
+      "FAR": 0.0,
+      "accuracy": 0.5844
+    },
+    {
+      "threshold": 0.72,
+      "TP": 14,
+      "FP": 0,
+      "FN": 35,
+      "FRR": 0.7143,
+      "FAR": 0.0,
+      "accuracy": 0.5455
+    },
+    {
+      "threshold": 0.74,
+      "TP": 11,
+      "FP": 0,
+      "FN": 38,
+      "FRR": 0.7755,
+      "FAR": 0.0,
+      "accuracy": 0.5065
+    },
+    {
+      "threshold": 0.76,
+      "TP": 9,
+      "FP": 0,
+      "FN": 40,
+      "FRR": 0.8163,
+      "FAR": 0.0,
+      "accuracy": 0.4805
+    },
+    {
+      "threshold": 0.78,
+      "TP": 7,
+      "FP": 0,
+      "FN": 42,
+      "FRR": 0.8571,
+      "FAR": 0.0,
+      "accuracy": 0.4545
+    },
+    {
+      "threshold": 0.8,
+      "TP": 5,
+      "FP": 0,
+      "FN": 44,
+      "FRR": 0.898,
+      "FAR": 0.0,
+      "accuracy": 0.4286
+    },
+    {
+      "threshold": 0.82,
+      "TP": 4,
+      "FP": 0,
+      "FN": 45,
+      "FRR": 0.9184,
+      "FAR": 0.0,
+      "accuracy": 0.4156
+    },
+    {
+      "threshold": 0.84,
+      "TP": 3,
+      "FP": 0,
+      "FN": 46,
+      "FRR": 0.9388,
+      "FAR": 0.0,
+      "accuracy": 0.4026
+    },
+    {
+      "threshold": 0.86,
+      "TP": 3,
+      "FP": 0,
+      "FN": 46,
+      "FRR": 0.9388,
+      "FAR": 0.0,
+      "accuracy": 0.4026
+    },
+    {
+      "threshold": 0.88,
+      "TP": 3,
+      "FP": 0,
+      "FN": 46,
+      "FRR": 0.9388,
+      "FAR": 0.0,
+      "accuracy": 0.4026
+    },
+    {
+      "threshold": 0.9,
+      "TP": 3,
+      "FP": 0,
+      "FN": 46,
+      "FRR": 0.9388,
+      "FAR": 0.0,
+      "accuracy": 0.4026
+    }
+  ]
+}

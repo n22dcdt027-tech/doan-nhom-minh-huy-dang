@@ -39,3 +39,4 @@ desktop.ini
 *.zip
 *.log
 *.tmp
+tests/data/

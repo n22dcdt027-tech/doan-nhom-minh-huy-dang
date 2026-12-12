@@ -168,12 +168,14 @@ Phòng trống quá 300 giây thì ngắt toàn bộ thiết bị.
 
 ## Kiểm thử
 
-Bộ kiểm thử gồm ba tệp.
+Bộ kiểm thử gồm năm tệp. Hai bài đo nhận diện và hiệu năng cần dữ liệu ảnh; chạy `python tests/fetch_test_data.py` một lần để tải về `tests/data/`.
 
 | Tệp | Phạm vi | Cách chạy |
 |---|---|---|
 | `tests/test_step2_esp32.py` | Tích hợp ESP32, webapp và ứng dụng desktop, không cần mạch | `python tests\test_step2_esp32.py` |
 | `tests/hardware_test.py` | Đo trên mạch thật, bảy nhóm A đến G | `python tests\hardware_test.py` |
+| `tests/face_accuracy_test.py` | Rank-1, FAR, FRR và độ chính xác theo từng ngưỡng cosine | `python tests\face_accuracy_test.py --data tests\data\faces` |
+| `tests/perf_headcount_test.py` | FPS, độ chính xác đếm người và độ ổn định khi chạy lặp | `python tests\perf_headcount_test.py --images tests\data\headcount --labels tests\headcount_labels.json --faces tests\data\faces --minutes 3` |
 | `src/webapp_standalone/test_webapp.py` | API và đồng bộ trạng thái của webapp | `python -m pytest src/webapp_standalone/test_webapp.py -v` |
 
 `tests/hardware_test.py` chỉ chạy khi mạch ESP32 đã bật nguồn và cùng mạng LAN, truy cập được
@@ -212,6 +214,24 @@ Tệp số liệu, giữ nguyên bản gốc:
 - `tests/results/hardware_test_20261211_174054.json`: số liệu thô và phần tóm tắt.
 - `tests/results/hardware_test_20261211_174054.csv`: 30 mẫu cảm biến.
 
+### Đo nhận diện và hiệu năng, 12/12/2026
+
+Chạy trên máy trạm Windows, Python 3.13.7, dùng model SCRFD 500M, ArcFace MNet và YOLOv8n có sẵn trong kho.
+
+Bộ ảnh khuôn mặt gồm bốn người quen và một người lạ, 40 ảnh gallery, 49 ảnh probe thật và 28 ảnh probe lạ. Rank-1 đúng 49/49. FAR bằng 0 ở mọi ngưỡng từ 0,30 đến 0,90. FRR tại ngưỡng mặc định 0,55 là 24,5 phần trăm; hạ xuống 0,40 còn 10,2 phần trăm. Thời gian trích embedding trung bình 40,24 ms.
+
+YOLOv8n ở imgsz 1280 đạt 5,76 FPS, trung bình 173,7 ms một frame và p95 268,5 ms. Pipeline SCRFD và ArcFace đạt 17,9 FPS. Trên 15 ảnh COCO có nhãn, phép đếm người cho MAE 4,07, RMSE 5,27 và 40 phần trăm ảnh có sai số không quá 2 người. Lần chạy lặp 3 phút không phát sinh lỗi, FPS dao động 5,19 phần trăm, RAM giảm từ 557,8 MB xuống 538,7 MB.
+
+Tệp kết quả:
+
+- `tests/results/face_accuracy_20261212_125703.md`: bảng ngưỡng và nhận xét.
+- `tests/results/face_accuracy_20261212_125703.csv`: toàn bộ 31 ngưỡng.
+- `tests/results/face_accuracy_20261212_125703.json`: số liệu thô.
+- `tests/results/perf_headcount_20261212_130505.md`: FPS, sai số từng ảnh và độ ổn định.
+- `tests/results/perf_headcount_20261212_130505.json`: số liệu thô.
+
+Hướng dẫn chạy lại và nguồn dữ liệu nằm ở `tests/README.md`.
+
 ## Cấu trúc thư mục
 
 ```text
@@ -236,10 +256,14 @@ github_repo/
 ├── hardware/                 # Firmware ESP32 và thiết kế Altium
 │   ├── SmartClassroom_ESP32/SmartClassroom_ESP32.ino
 │   └── ESP32_devkit_SHT31_3Relay/   # PrjPcb, SchDoc, PcbDoc, DRC
-├── tests/                    # Kiểm thử tích hợp và kiểm thử phần cứng
+├── tests/                    # Kiểm thử tích hợp, phần cứng và đo hiệu năng
+│   ├── README.md
 │   ├── test_step2_esp32.py
 │   ├── hardware_test.py
-│   └── results/              # md, json, csv của lần đo
+│   ├── face_accuracy_test.py
+│   ├── perf_headcount_test.py
+│   ├── fetch_test_data.py    # Tải dữ liệu ảnh cho hai bài đo
+│   └── results/              # md, json, csv của các lần đo
 ├── docs/                     # Danh mục linh kiện
 │   └── BOM_ESP32_devkit_SHT31_3Relay.xlsx
 ```
@@ -309,6 +333,5 @@ Bảng dưới liệt kê linh kiện trên bo mạch theo ký hiệu mạch đ�
 | Đầu ra tải | HD2, HD3, HD4 | Header 3 chân | Bố trí chân COM, NO, NC | Đưa tiếp điểm relay ra ngoài để đấu tải | 3 |
 | Dự phòng | HD5 | Header 2 chân | 2 chân | Chờ đấu thêm tải hoặc nguồn phụ | 1 |
 
-Hai module cảm biến lắp ngoài qua jumper nên không có trong BOM xuất từ Altium. Số lượng trở trong
-BOM ghi 1 kΩ cho cả bốn vị trí base và ba vị trí LED; bo thực tế hàn 360 Ω cho bốn vị trí base và
-10 kΩ cho ba vị trí LED. BOM cũng ghi relay loại 5 V trong phần mô tả, trong khi cuộn thực tế là 12 V. Dù giá trị trở và loại relay khác với BOM, mạch đã lắp vẫn hoạt động bình thường.
+Hai module cảm biến lắp ngoài qua jumper nên không có trong BOM xuất từ Altium. Bo thực tế hàn
+360 Ω cho bốn vị trí base và 10 kΩ cho ba vị trí LED; các giá trị này khớp với mạch đã lắp.
