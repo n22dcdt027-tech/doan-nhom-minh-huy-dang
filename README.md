@@ -319,7 +319,9 @@ Bảng dưới liệt kê linh kiện trên bo mạch theo ký hiệu mạch đ�
 |---|---|---|---|---|---|
 | Xử lý trung tâm | U1 | ESP32 DevKit V1 | ESP32-WROOM-32, Wi-Fi 2,4 GHz | Chạy firmware, đọc cảm biến, điều khiển relay và còi, phục vụ HTTP API nội bộ | 1 |
 | Nguồn | PS1 | Module LM2596 | Hạ áp 12 V xuống 5 V, dòng ra định mức 2 A | Cấp 5 V cho ESP32 và còi; cảm biến lấy 3,3 V từ DevKit | 1 |
-| Nguồn | C1 | Tụ hóa | 100 µF / 16 V | Lọc nhiễu đầu vào nguồn 12 V | 1 |
+| Nguồn | C1 | Tụ hóa | 100 µF / 16 V | Lọc đầu ra rail 5 V | 1 |
+| Nguồn | C2 | Tụ hóa | 100 µF / 16 V | Lọc đầu ra rail 5 V | 1 |
+| Nguồn | C3 | Tụ hóa | 220 µF / 25 V | Lọc đầu vào nguồn 12 V | 1 |
 | Cảm biến | U2 | Module SHT31 | I2C địa chỉ 0x44, đo nhiệt độ và độ ẩm | Cung cấp số liệu nhiệt độ, độ ẩm cho logic điều khiển quạt và máy lạnh | 1 |
 | Cảm biến | U3 | Module BH1750 | I2C địa chỉ 0x23, đo cường độ sáng | Cung cấp số liệu lux cho ngưỡng bật tắt đèn | 1 |
 | Kết nối cảm biến | J1, J2 | Jumper 4 chân | 3V3, GND, SCL, SDA | Cho phép tháo hoặc thay module cảm biến | 2 |
